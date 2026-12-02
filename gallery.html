@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Jhun Carlo Garro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gallery.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="img/fav.png">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+    <nav>
+        <div class="main-nav scrolled">
+            <a href="home.html#hero" class="logo">cali<span>.dev</span></a>
+            <ul class="navbar">
+                <li class="menu-item">
+                    <a href="home.html#hero" class="menu-link">Home</a>
+                </li>
+                <li class="menu-item">
+                    <a href="about.html" class="menu-link">About</a>
+                </li>
+                <li class="menu-item">
+                    <a href="projects.html" class="menu-link">Projects</a>
+                </li>
+                <li class="menu-item">
+                    <a href="gallery.html" class="menu-link" aria-current="page">Gallery</a>
+                </li>
+                <li class="menu-item">
+                    <a href="contacts.html" class="menu-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme" type="button" aria-label="Toggle theme">
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                        <path d="m6.34 17.66-1.41 1.41" />
+                        <path d="m19.07 4.93-1.41 1.41" />
+                    </svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                </button>
+                <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobile-menu">
+                    <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="4" x2="20" y1="12" y2="12" />
+                        <line x1="4" x2="20" y1="6" y2="6" />
+                        <line x1="4" x2="20" y1="18" y2="18" />
+                    </svg>
+                    <svg class="icon-x" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <ul class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <li><a href="home.html#hero">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="contacts.html">Contact</a></li>
+    </ul>
+
+    <div class="about-section gallery-page" role="main">
+        <div class="section-inner">
+
+            <header class="section-head reveal">
+                <span class="eyebrow">Gallery</span>
+                <h1>MY <span class="grad">GALLERY</span></h1>
+                <p>Moments from events, workshops, school, and life, in photos and videos.</p>
+            </header>
+
+            <!-- FILTERS: the top row is the category, the second row is the file type. They work together. -->
+            <div class="g-filters reveal">
+                <div class="filters-wrap">
+                    <div class="filters" role="group" aria-label="Categories" data-group="category">
+                        <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter" data-filter="events" aria-pressed="false">Events</button>
+                        <button type="button" class="filter" data-filter="workshops" aria-pressed="false">Workshops</button>
+                        <button type="button" class="filter" data-filter="personal" aria-pressed="false">Personal</button>
+                        <button type="button" class="filter" data-filter="memories" aria-pressed="false">Memories</button>
+                        <button type="button" class="filter" data-filter="academic" aria-pressed="false">Academic</button>
+                    </div>
+                </div>
+
+                <div class="g-tools">
+                    <div class="filters type" role="group" aria-label="File type" data-group="type">
+                        <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter" data-filter="photo" aria-pressed="false">Photos</button>
+                        <button type="button" class="filter" data-filter="video" aria-pressed="false">Videos</button>
+                    </div>
+                    <button type="button" class="sort-btn" id="g-sort" data-order="desc" aria-label="Sorted newest first. Activate to show oldest first">
+                        <svg class="i-down" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg> <svg class="i-up" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                        <span class="sort-label">Newest first</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="g-status">
+                <span id="g-count" aria-live="polite"></span>
+                <button type="button" class="g-clear" id="g-clear" hidden>Clear filters</button>
+            </div>
+
+            <p class="g-empty" id="g-empty" hidden>No photos or videos match these filters.</p>
+
+            <div class="masonry" id="masonry">
+
+            <!--
+            HOW TO USE THIS GALLERY
+            The page sorts everything by data-date (newest first), so you can paste a new item anywhere in this list.
+            ADD AN ITEM: copy one whole figure block and paste it here, then change the file name, title, date, category, width and height.
+            REMOVE AN ITEM: delete its whole figure block.
+            WIDTH AND HEIGHT: always write the real size of the image file. This is what makes the layout fit without jumping.
+            The easy way: open gallery-helper.html in your browser, drop your files on it, and copy the blocks it writes for you.
+            FOLDER: put your files in the gallery folder, next to this page, for example gallery/photo-13.jpg
+
+            CATEGORIES: data-category can hold several words separated by spaces.
+            They must match the category buttons above: events, workshops, personal, memories, academic.
+            Photos and videos are detected from data-type, so you do not write that as a category.
+
+            DATE: data-date="2026-03-14". You can also write only the month, 2026-03, or only the year, 2026. No date = shown last.
+            TITLE: the text inside strong. The date under it is added by the page.
+            OPTIONAL: data-desc="A longer sentence" shows under the title inside the viewer.
+            OPTIONAL: data-full="gallery/full/photo-01.jpg" opens a bigger version in the viewer while the grid uses a small one.
+
+            PHOTO (see the examples below)
+            VIDEO FILE (MP4): data-type="video" data-video="gallery/clip-01.mp4" data-duration="0:32"
+               The image inside is the poster (cover) with the same shape as the video, for example gallery/clip-01.jpg
+            YOUTUBE VIDEO: data-type="video" data-youtube="VIDEO_ID" data-duration="3:20"
+               VIDEO_ID is the part after v= in the YouTube link. The image can be https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg
+            -->
+
+            <figure class="g-item reveal" data-type="photo" data-category="events academic" data-date="2026-03-14">
+                <img src="gallery/photo-01.jpg" alt="Event title one" width="1600" height="1067" loading="lazy">
+                <figcaption><strong>Event title one</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="workshops" data-date="2026-02-20">
+                <img src="gallery/photo-02.jpg" alt="Workshop title" width="1067" height="1600" loading="lazy">
+                <figcaption><strong>Workshop title</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="personal" data-date="2026-01-18">
+                <img src="gallery/photo-03.jpg" alt="A personal picture" width="1200" height="1200" loading="lazy">
+                <figcaption><strong>A personal picture</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="video" data-video="gallery/clip-01.mp4" data-duration="0:32" data-category="memories" data-date="2026-01-05">
+                <img src="gallery/clip-01.jpg" alt="Short clip (MP4 file)" width="720" height="1280" loading="lazy">
+                <figcaption><strong>Short clip (MP4 file)</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="academic events" data-date="2025-12-12">
+                <img src="gallery/photo-04.jpg" alt="Academic activity" width="1600" height="900" loading="lazy">
+                <figcaption><strong>Academic activity</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="personal memories" data-date="2025-11-30">
+                <img src="gallery/photo-05.jpg" alt="A memorable day" width="1200" height="1500" loading="lazy">
+                <figcaption><strong>A memorable day</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="workshops" data-date="2025-10-22">
+                <img src="gallery/photo-06.jpg" alt="Workshop group photo" width="1600" height="1067" loading="lazy">
+                <figcaption><strong>Workshop group photo</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="video" data-youtube="YOUTUBE_VIDEO_ID" data-duration="3:20" data-category="events" data-date="2025-09-09">
+                <img src="https://img.youtube.com/vi/YOUTUBE_VIDEO_ID/maxresdefault.jpg" alt="Event video (YouTube)" width="1280" height="720" loading="lazy">
+                <figcaption><strong>Event video (YouTube)</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="memories" data-date="2025-08-15">
+                <img src="gallery/photo-07.jpg" alt="Memorable experience" width="1067" height="1600" loading="lazy">
+                <figcaption><strong>Memorable experience</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="academic" data-date="2025-06-02">
+                <img src="gallery/photo-08.jpg" alt="Academic recognition" width="1600" height="1000" loading="lazy">
+                <figcaption><strong>Academic recognition</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="events workshops" data-date="2025-05-17">
+                <img src="gallery/photo-09.jpg" alt="Event and workshop" width="1200" height="1200" loading="lazy">
+                <figcaption><strong>Event and workshop</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="personal" data-date="2025-04-03">
+                <img src="gallery/photo-10.jpg" alt="Another personal picture" width="1200" height="1500" loading="lazy">
+                <figcaption><strong>Another personal picture</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="memories" data-date="2025-02-11">
+                <img src="gallery/photo-11.jpg" alt="Memorable moment" width="1600" height="1067" loading="lazy">
+                <figcaption><strong>Memorable moment</strong></figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-type="photo" data-category="academic workshops" data-date="2024-12-20">
+                <img src="gallery/photo-12.jpg" alt="Academic workshop" width="1067" height="1600" loading="lazy">
+                <figcaption><strong>Academic workshop</strong></figcaption>
+            </figure>
+
+            </div>
+
+            <div class="g-more" id="g-more" hidden>
+                <button type="button" class="btn btn-ghost" id="g-more-btn"><span>Load more</span></button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="section-inner">
+
+            <div class="footer-cta reveal">
+                <div>
+                    <span class="availability"><span class="dot" aria-hidden="true"></span>Available for freelance work</span>
+                    <h2>LET’S BUILD <span class="grad">SOMETHING</span></h2>
+                    <p>Have a project in mind? Let’s talk.</p>
+                </div>
+                <a href="contacts.html" class="btn btn-primary">Contact me
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="footer-main reveal">
+                <div class="footer-brand">
+                    <a href="home.html#hero" class="logo">cali<span>.dev</span></a>
+                    <p>Freelance web developer building modern websites.</p>
+                </div>
+
+                <!-- <div class="footer-links">
+                    <ul>
+                        <li><a href="home.html#hero">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="home.html#achievements">Achievements</a></li>
+                        <li><a href="testimony.html">Testimony</a></li>
+                        <li><a href="contacts.html">Contact</a></li>
+                    </ul>
+                </div> -->
+
+                <div class="footer-social">
+                    <a class="icon-btn" href="https://github.com/calidevx" target="_blank" rel="noopener"
+                        aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                            <path d="M9 18c-4.51 2-5-2-7-2" />
+                        </svg>
+                    </a>
+                    <a class="icon-btn" href="https://www.linkedin.com/in/jhuncarlogarro/" target="_blank" rel="noopener"
+                        aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect width="4" height="12" x="2" y="9" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                    <a class="icon-btn" href="mailto:garrojhuncarlo@gmail.com" aria-label="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="16" x="2" y="4" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="year">2026</span> Jhun Carlo Garro. All rights reserved.</p>
+                <button type="button" id="to-top" class="icon-btn" aria-label="Back to top">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m5 12 7-7 7 7" />
+                        <path d="M12 19V5" />
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- VIEWER (lightbox): you do not need to edit this -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery viewer" hidden>
+        <div class="lb-backdrop"></div>
+        <button type="button" class="lb-btn lb-close" aria-label="Close viewer"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        <button type="button" class="lb-btn lb-nav lb-prev" aria-label="Previous"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="lb-btn lb-nav lb-next" aria-label="Next"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <figure class="lb-figure">
+            <div class="lb-stage"></div>
+            <figcaption class="lb-caption">
+                <div class="lb-title"></div>
+                <div class="lb-desc"></div>
+                <div class="lb-meta"><span class="lb-date"></span><span class="lb-count"></span></div>
+            </figcaption>
+        </figure>
+    </div>
+
+    <canvas id="trail" aria-hidden="true"></canvas>
+    <script src="cursor-trail.js"></script>
+    <script src="script.js"></script>
+    <script src="gallery.js"></script>
+</body>
+
+</html>

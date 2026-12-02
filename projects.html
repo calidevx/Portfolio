@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Jhun Carlo Garro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="projects.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="img/fav.png">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+    <nav>
+        <div class="main-nav scrolled">
+            <a href="home.html#hero" class="logo">cali<span>.dev</span></a>
+            <ul class="navbar">
+                <li class="menu-item">
+                    <a href="home.html#hero" class="menu-link">Home</a>
+                </li>
+                <li class="menu-item">
+                    <a href="about.html" class="menu-link">About</a>
+                </li>
+                <li class="menu-item">
+                    <a href="projects.html" class="menu-link" aria-current="page">Projects</a>
+                </li>
+                <li class="menu-item">
+                    <a href="gallery.html" class="menu-link">Gallery</a>
+                </li>
+                <li class="menu-item">
+                    <a href="contacts.html" class="menu-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme" type="button" aria-label="Toggle theme">
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                        <path d="m6.34 17.66-1.41 1.41" />
+                        <path d="m19.07 4.93-1.41 1.41" />
+                    </svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                </button>
+                <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobile-menu">
+                    <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="4" x2="20" y1="12" y2="12" />
+                        <line x1="4" x2="20" y1="6" y2="6" />
+                        <line x1="4" x2="20" y1="18" y2="18" />
+                    </svg>
+                    <svg class="icon-x" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <ul class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <li><a href="home.html#hero">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contacts.html">Contact</a></li>
+    </ul>
+
+    <div class="about-section projects-page" role="main">
+        <div class="section-inner">
+
+            <header class="section-head reveal">
+                <span class="eyebrow">Projects</span>
+                <h1>MY <span class="grad">PROJECTS</span></h1>
+                <p>A selection of what I have built, from websites to desktop games.</p>
+            </header>
+
+            <!-- FILTER BUTTONS: add or remove one here. data-filter must match a word used in data-category -->
+            <div class="filters reveal" role="group" aria-label="Filter projects">
+                <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button>
+                <button type="button" class="filter" data-filter="desktop" aria-pressed="false">Desktop</button>
+                <button type="button" class="filter" data-filter="academic" aria-pressed="false">Academic</button>
+                <button type="button" class="filter" data-filter="freelance" aria-pressed="false">Freelance</button>
+            </div>
+
+            <div class="projects-grid">
+
+            <!--
+            HOW TO USE THIS GRID
+            ADD A PROJECT: copy one whole article block (from the opening article tag to its closing tag) and paste it before or after another.
+            REMOVE A PROJECT: delete its whole article block.
+            FEATURE A PROJECT: add the word featured to its class, like class="project-card featured reveal". It becomes the large card.
+            CATEGORIES: data-category can hold several words separated by spaces. They must match a filter button above: web, desktop, academic, freelance.
+            STATUS BADGE: no extra class = Live (green). Add wip for In progress (amber) or academic for your theme color. Delete the badge line for no badge.
+            IMAGE: 16:10, for example 1280 x 800 pixels.
+            BUTTONS: use one of these combinations inside the project-actions div. Delete the whole div if the project has no links.
+
+            1)Green (Live)
+            <span class="availability"><span class="dot" aria-hidden="true"></span>Live</span>
+
+            2) Amber (In progress): note the extra word "wip" in the class
+            <span class="availability wip"><span class="dot" aria-hidden="true"></span>In progress</span>
+
+            3) Your theme color (Academic): note the extra word "academic" in the class
+            <span class="availability academic"><span class="dot" aria-hidden="true"></span>Academic</span>
+
+            4) Gray (Private): note the extra word "private" in the class
+            <span class="availability private"><span class="dot" aria-hidden="true"></span>Private</span>
+
+            5) Blue (Done): note the extra word "done" in the class
+            <span class="availability done"><span class="dot" aria-hidden="true"></span>Done</span>
+
+            1) WEBSITE OR WEB APP: Live Demo + GitHub
+               <a href="LIVE-URL" class="btn btn-primary" target="_blank" rel="noopener">Live Demo <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+               <a href="GITHUB-URL" class="btn btn-ghost" target="_blank" rel="noopener">GitHub <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+
+            2) CLIENT WEBSITE (private code): Visit Site only
+               <a href="SITE-URL" class="btn btn-primary" target="_blank" rel="noopener">Visit Site <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+
+            3) DESKTOP APP OR GAME: Source Code + Watch Demo (add a Download button if you have a release)
+               <a href="GITHUB-URL" class="btn btn-primary" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Source Code</a>
+               <a href="VIDEO-URL" class="btn btn-ghost" target="_blank" rel="noopener">Watch Demo <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></a>
+               <a href="DOWNLOAD-URL" class="btn btn-ghost" download>Download <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></a>
+
+            4) DESIGN OR MOCKUP: View Design
+               <a href="FIGMA-URL" class="btn btn-primary" target="_blank" rel="noopener">View Design <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+
+            5) NO PUBLIC LINK YET: no buttons, and use the In progress badge (class availability wip)
+            -->
+
+            <article class="project-card featured reveal" data-category="desktop academic">
+                <div class="project-media"><img src="img/project-dead-signal.jpg" alt="Screenshot of the Dead Signal desktop game" width="1280" height="800" loading="lazy"></div>
+                <div class="project-body">
+                    <div class="project-meta"><span class="project-type">Desktop game · 2026</span>
+                        <span class="availability academic"><span class="dot" aria-hidden="true"></span>Academic</span>
+                    </div>
+                    <h3>Dead Signal</h3>
+                    <p>A 2D desktop game built with Java Swing and Object-Oriented Programming principles, featuring custom UI rendering, collision detection, and interactive game states.</p>
+                    <ul class="tech">
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/java/java-original.svg" alt="" width="18" height="18" loading="lazy">Java</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a href="https://github.com/calidevx/REPO-NAME" class="btn btn-primary" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Source Code</a>
+                        <a href="DOWNLOAD-URL" class="btn btn-ghost" download>Download <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></a>
+                        <a href="#" class="btn btn-ghost" target="_blank" rel="noopener">Watch Demo <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="web">
+                <div class="project-media"><img src="project/discoverph.png" alt="Screenshot of website project one" width="1280" height="800" loading="lazy"></div>
+                <div class="project-body">
+                    <div class="project-meta"><span class="project-type">Web app · 2026</span>
+                        <span class="availability"><span class="dot" aria-hidden="true"></span>Live</span>
+                    </div>
+                    <h3>Discover Philippines</h3>
+                    <p>Discover Philippines is a multimedia travel showcase built to promote Philippine tourism — introducing local and international visitors to the country’s iconic destinations, regional cuisine, and cultural heritage through curated visuals, video, and audio, while connecting them directly to official Department of Tourism resources.</p>
+                    <ul class="tech">
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML</li>
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="" width="18" height="18" loading="lazy">CSS</li>
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a href="https://discoverphilippines.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">Visit Site <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                        <a href="https://github.com/calidevx/DiscoverPhilippines" class="btn btn-ghost" target="_blank" rel="noopener">GitHub <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="web freelance">
+                <div class="project-media"><img src="project/freemovia.png" alt="Freemovia" width="1280" height="800" loading="lazy"></div>
+                <div class="project-body">
+                    <div class="project-meta"><span class="project-type">Web App · 2026</span>
+                        <span class="availability"><span class="dot" aria-hidden="true"></span>Live</span>
+                    </div>
+                    <h3>Freemovia</h3>
+                    <p>Freemovia is a full-stack movie browsing and streaming platform built with Next.js App Router, TypeScript, and Tailwind CSS. It integrates real-time catalog data and trailers from the TMDB API with a responsive, mobile-friendly video player deployed on Vercel.</p>
+                    <ul class="tech">
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML</li>
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="18" height="18" loading="lazy">Tailwind CSS</li>
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="18" height="18" loading="lazy">Node.js</li>
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/typescript/typescript-original.svg" alt="" width="18" height="18" loading="lazy">TypeScript</li>
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nextjs/nextjs-original.svg" alt="" width="18" height="18" loading="lazy">Next.js</li>
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt="" width="18" height="18" loading="lazy">React</li>
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
+                            
+                    </ul>
+                    <div class="project-actions">
+                        <a href="https://freemovia.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">Visit Site <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="web">
+                <div class="project-media"><img src="img/project-3.jpg" alt="Preview of website project three" width="1280" height="800" loading="lazy"></div>
+                <div class="project-body">
+                    <div class="project-meta"><span class="project-type">Web app · 2026</span>
+                        <span class="availability wip"><span class="dot" aria-hidden="true"></span>In progress</span>
+                    </div>
+                    <h3>Portfolio</h3>
+                    <p>This is my personal website (that you are on right now).</p>
+                    <ul class="tech">
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML</li>
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="" width="18" height="18" loading="lazy">CSS</li>
+                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
+                    </ul>
+                </div>
+            </article>
+
+            </div>
+
+            <p class="no-results" hidden>No projects in this category yet.</p>
+
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="section-inner">
+
+            <div class="footer-cta reveal">
+                <div>
+                    <span class="availability"><span class="dot" aria-hidden="true"></span>Available for freelance work</span>
+                    <h2>LET’S BUILD <span class="grad">SOMETHING</span></h2>
+                    <p>Have a project in mind? Let’s talk.</p>
+                </div>
+                <a href="contacts.html" class="btn btn-primary">Contact me
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="footer-main reveal">
+                <div class="footer-brand">
+                    <a href="home.html#hero" class="logo">cali<span>.dev</span></a>
+                    <p>Freelance web developer building modern websites.</p>
+                </div>
+
+                <!-- <div class="footer-links">
+                    <ul>
+                        <li><a href="home.html#hero">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="home.html#achievements">Achievements</a></li>
+                        <li><a href="testimony.html">Testimony</a></li>
+                        <li><a href="contacts.html">Contact</a></li>
+                    </ul>
+                </div> -->
+
+                <div class="footer-social">
+                    <a class="icon-btn" href="https://github.com/calidevx" target="_blank" rel="noopener"
+                        aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                            <path d="M9 18c-4.51 2-5-2-7-2" />
+                        </svg>
+                    </a>
+                    <a class="icon-btn" href="https://www.linkedin.com/in/jhuncarlogarro/" target="_blank" rel="noopener"
+                        aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect width="4" height="12" x="2" y="9" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                    <a class="icon-btn" href="mailto:garrojhuncarlo@gmail.com" aria-label="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="16" x="2" y="4" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="year">2026</span> Jhun Carlo Garro. All rights reserved.</p>
+                <button type="button" id="to-top" class="icon-btn" aria-label="Back to top">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m5 12 7-7 7 7" />
+                        <path d="M12 19V5" />
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </footer>
+
+    <canvas id="trail" aria-hidden="true"></canvas>
+    <script src="cursor-trail.js"></script>
+    <script src="script.js"></script>
+    <script src="projects.js"></script>
+</body>
+
+</html>

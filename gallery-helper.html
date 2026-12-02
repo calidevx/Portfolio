@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery Helper</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1b1f24; --muted: #667085;
+    --line: #dde1e7; --accent: #6d4aff; --accent-text: #ffffff; --code-bg: #10131a; --code-text: #d7def0;
+    --ok: #1a7f4b; --warn: #b54708;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1015; --card: #171a21; --text: #e8eaf0; --muted: #98a2b3;
+      --line: #2a2f3a; --accent: #8b73ff; --accent-text: #0e1015; --code-bg: #0a0c10; --code-text: #d7def0;
+      --ok: #4ade80; --warn: #fdb022;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 80px; }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .drop { border: 2px dashed var(--line); border-radius: 14px; padding: 36px 16px; text-align: center; background: var(--card); cursor: pointer; transition: .15s; }
+  .drop.over, .drop:hover { border-color: var(--accent); }
+  .drop strong { display: block; font-size: 1.05rem; }
+  .drop span { color: var(--muted); font-size: .9rem; }
+  .settings { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; align-items: end; }
+  label.f { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); }
+  input[type=text], input[type=date], textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  textarea { resize: vertical; min-height: 40px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 8px 14px; }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  button:hover { filter: brightness(1.06); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 16px; }
+  .bar .spacer { flex: 1; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 140px 1fr; gap: 14px; }
+  @media (max-width: 640px) { .item { grid-template-columns: 1fr; } }
+  .thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--bg); display: block; }
+  .meta { font-size: .8rem; color: var(--muted); margin-top: 6px; word-break: break-all; }
+  .grid2 { display: grid; grid-template-columns: 1fr 160px; gap: 10px; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .cats { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0; font-size: .9rem; }
+  .cats label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
+  pre { margin: 10px 0 0; padding: 12px; background: var(--code-bg); color: var(--code-text); border-radius: 10px; overflow-x: auto; font-size: .78rem; line-height: 1.5; white-space: pre; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+  .note { font-size: .8rem; color: var(--warn); }
+  .ok { color: var(--ok); font-size: .85rem; }
+  .err { border-color: var(--warn); }
+  .hint { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Gallery Helper</h1>
+  <p class="sub">Drop your photos and videos. It reads each file's real size (and video length) in your browser. Nothing is uploaded.</p>
+
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop photos and videos">
+    <strong>Drag your photos and videos here</strong>
+    <span>or click to choose files</span>
+    <input type="file" id="picker" accept="image/*,video/*" multiple class="hidden">
+  </div>
+
+  <div class="settings">
+    <label class="f" style="min-width:200px">Folder path in the blocks
+      <input type="text" id="folder" value="gallery/">
+    </label>
+    <label class="f">Default category for new files
+      <select id="defCat" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)">
+        <option value="">(none)</option>
+        <option value="events">Events</option>
+        <option value="workshops">Workshops</option>
+        <option value="personal">Personal pictures</option>
+        <option value="memories">Memorable experiences</option>
+        <option value="academic">Academic</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="bar hidden" id="bar">
+    <button class="primary" id="copyAll">Copy all blocks</button>
+    <button id="clear">Clear list</button>
+    <span class="ok" id="allMsg"></span>
+    <span class="spacer"></span>
+    <span class="hint" id="count"></span>
+  </div>
+
+  <div id="list"></div>
+
+  <p class="hint hidden" id="tip">Put the files in your <code>gallery</code> folder next to <code>gallery.html</code>, then paste the blocks inside <code>&lt;div class="masonry" id="masonry"&gt;</code>. For videos, the cover image is named like the video with <code>.jpg</code>; use "Download cover" to make it.</p>
+</div>
+
+<script>
+(function () {
+  var CATS = [
+    ['events', 'Events'], ['workshops', 'Workshops'], ['personal', 'Personal pictures'],
+    ['memories', 'Memorable experiences'], ['academic', 'Academic']
+  ];
+  var items = [];
+  var uid = 0;
+
+  var drop = document.getElementById('drop');
+  var picker = document.getElementById('picker');
+  var list = document.getElementById('list');
+  var bar = document.getElementById('bar');
+  var tip = document.getElementById('tip');
+
+  drop.addEventListener('click', function () { picker.click(); });
+  drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); picker.click(); } });
+  picker.addEventListener('change', function () { addFiles(picker.files); picker.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); if (ev === 'drop' || e.target === document.documentElement) drop.classList.remove('over'); });
+  });
+  document.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
+  document.getElementById('folder').addEventListener('input', renderAllOutputs);
+  document.getElementById('clear').addEventListener('click', function () {
+    items.forEach(function (it) { URL.revokeObjectURL(it.url); });
+    items = []; list.innerHTML = ''; refreshChrome();
+  });
+  document.getElementById('copyAll').addEventListener('click', function () {
+    var text = items.filter(function (i) { return !i.error; }).map(buildBlock).join('\n\n');
+    copy(text, document.getElementById('allMsg'));
+  });
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function isoDate(ms) {
+    var d = new Date(ms);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function fmtDuration(sec) {
+    sec = Math.round(sec);
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return h > 0 ? h + ':' + pad(m) + ':' + pad(s) : m + ':' + pad(s);
+  }
+  function baseName(name) { return name.replace(/\.[^.]+$/, ''); }
+  function guessTitle(name) {
+    return baseName(name).replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function folder() {
+    var f = document.getElementById('folder').value.trim();
+    if (f && !/\/$/.test(f)) f += '/';
+    return f;
+  }
+
+  function addFiles(fileList) {
+    Array.prototype.slice.call(fileList).forEach(function (file) {
+      var isVideo = file.type.indexOf('video/') === 0;
+      var isImage = file.type.indexOf('image/') === 0;
+      if (!isVideo && !isImage) return;
+      var it = {
+        id: ++uid, file: file, type: isVideo ? 'video' : 'photo', url: URL.createObjectURL(file),
+        w: 0, h: 0, duration: '', title: guessTitle(file.name), desc: '',
+        date: isoDate(file.lastModified), cats: {}, error: '', poster: null
+      };
+      var dc = document.getElementById('defCat').value;
+      if (dc) it.cats[dc] = true;
+      items.push(it);
+      var el = renderItem(it);
+      list.appendChild(el);
+      it.el = el;
+      refreshChrome();
+      readMeta(it);
+    });
+  }
+
+  function readMeta(it) {
+    if (it.type === 'photo') {
+      var img = new Image();
+      img.onload = function () { it.w = img.naturalWidth; it.h = img.naturalHeight; updateItem(it); };
+      img.onerror = function () {
+        it.error = 'The browser could not read this image (HEIC files often cannot be read). Convert it to JPG first.';
+        updateItem(it);
+      };
+      img.src = it.url;
+    } else {
+      var v = document.createElement('video');
+      v.preload = 'metadata'; v.muted = true; v.playsInline = true;
+      v.onloadedmetadata = function () {
+        it.w = v.videoWidth; it.h = v.videoHeight; it.duration = fmtDuration(v.duration);
+        updateItem(it);
+        // grab a cover frame
+        v.currentTime = Math.min(1, v.duration / 2 || 0);
+      };
+      v.onseeked = function () {
+        try {
+          var c = document.createElement('canvas');
+          c.width = v.videoWidth; c.height = v.videoHeight;
+          c.getContext('2d').drawImage(v, 0, 0);
+          c.toBlob(function (b) {
+            if (!b) return;
+            it.poster = b;
+            var t = it.el.querySelector('.thumb');
+            t.src = URL.createObjectURL(b);
+            it.el.querySelector('.dlposter').classList.remove('hidden');
+          }, 'image/jpeg', 0.88);
+        } catch (e) {}
+      };
+      v.onerror = function () {
+        it.error = 'The browser could not read this video. MP4 (H.264) works best.';
+        updateItem(it);
+      };
+      v.src = it.url;
+    }
+  }
+
+  function renderItem(it) {
+    var el = document.createElement('div');
+    el.className = 'item';
+    var catsHtml = CATS.map(function (c) {
+      return '<label><input type="checkbox" data-cat="' + c[0] + '"' + (it.cats[c[0]] ? ' checked' : '') + '> ' + c[1] + '</label>';
+    }).join('');
+    el.innerHTML =
+      '<div>' +
+        '<img class="thumb" alt="" ' + (it.type === 'photo' ? 'src="' + it.url + '"' : '') + '>' +
+        '<div class="meta"></div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="grid2">' +
+          '<label class="f">Title<input type="text" data-k="title" value="' + esc(it.title) + '"></label>' +
+          '<label class="f">Date<input type="date" data-k="date" value="' + esc(it.date) + '"></label>' +
+        '</div>' +
+        '<div class="cats">' + catsHtml + '</div>' +
+        '<label class="f">Caption (optional, shows inside the viewer)<textarea data-k="desc" rows="1"></textarea></label>' +
+        '<div class="note err-msg"></div>' +
+        '<pre></pre>' +
+        '<div class="row">' +
+          '<button class="primary copy">Copy block</button>' +
+          '<button class="dlposter hidden">Download cover (' + esc(baseName(it.file.name)) + '.jpg)</button>' +
+          '<button class="remove">Remove</button>' +
+          '<span class="ok msg"></span>' +
+        '</div>' +
+      '</div>';
+
+    el.addEventListener('input', function (e) {
+      var t = e.target;
+      if (t.dataset.k) it[t.dataset.k] = t.value;
+      if (t.dataset.cat) it.cats[t.dataset.cat] = t.checked;
+      renderOutput(it);
+    });
+    el.querySelector('.copy').addEventListener('click', function () { copy(buildBlock(it), el.querySelector('.msg')); });
+    el.querySelector('.remove').addEventListener('click', function () {
+      URL.revokeObjectURL(it.url);
+      items = items.filter(function (x) { return x !== it; });
+      el.remove(); refreshChrome();
+    });
+    el.querySelector('.dlposter').addEventListener('click', function () {
+      if (!it.poster) return;
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(it.poster);
+      a.download = baseName(it.file.name) + '.jpg';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+    el._it = it;
+    it.el = el;
+    updateItem(it);
+    return el;
+  }
+
+  function updateItem(it) {
+    var el = it.el;
+    var meta = it.file.name + '<br>' + (it.w ? it.w + ' × ' + it.h + ' px' : 'reading size…') +
+      (it.type === 'video' && it.duration ? ' · ' + it.duration : '') +
+      ' · ' + (it.file.size / 1048576).toFixed(2) + ' MB';
+    el.querySelector('.meta').innerHTML = meta.replace(it.file.name, esc(it.file.name));
+    el.querySelector('.err-msg').textContent = it.error;
+    el.classList.toggle('err', !!it.error);
+    renderOutput(it);
+  }
+
+  function buildBlock(it) {
+    var f = folder();
+    var cats = CATS.map(function (c) { return c[0]; }).filter(function (c) { return it.cats[c]; }).join(' ');
+    var title = it.title || 'Untitled';
+    var attrs = ['class="g-item reveal"', 'data-type="' + it.type + '"'];
+    if (it.type === 'video') {
+      attrs.push('data-video="' + esc(f + it.file.name) + '"');
+      attrs.push('data-duration="' + esc(it.duration || '0:00') + '"');
+    }
+    attrs.push('data-category="' + esc(cats) + '"');
+    if (it.date) attrs.push('data-date="' + esc(it.date) + '"');
+    if (it.desc.trim()) attrs.push('data-desc="' + esc(it.desc.trim()) + '"');
+    var imgSrc = it.type === 'video' ? f + baseName(it.file.name) + '.jpg' : f + it.file.name;
+    return '<figure ' + attrs.join(' ') + '>\n' +
+      '    <img src="' + esc(imgSrc) + '" alt="' + esc(title) + '" width="' + (it.w || 0) + '" height="' + (it.h || 0) + '" loading="lazy">\n' +
+      '    <figcaption><strong>' + esc(title) + '</strong></figcaption>\n' +
+      '</figure>';
+  }
+
+  function renderOutput(it) {
+    var pre = it.el.querySelector('pre');
+    pre.textContent = it.error ? '' : buildBlock(it);
+    pre.classList.toggle('hidden', !!it.error);
+    it.el.querySelector('.copy').disabled = !!it.error;
+  }
+  function renderAllOutputs() { items.forEach(renderOutput); }
+
+  function refreshChrome() {
+    var has = items.length > 0;
+    bar.classList.toggle('hidden', !has);
+    tip.classList.toggle('hidden', !has);
+    document.getElementById('count').textContent = items.length + (items.length === 1 ? ' file' : ' files');
+  }
+
+  function copy(text, msgEl) {
+    function done() { msgEl.textContent = 'Copied!'; setTimeout(function () { msgEl.textContent = ''; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { msgEl.textContent = 'Copy failed, select the text manually.'; }
+      ta.remove();
+    }
+  }
+})();
+</script>
+</body>
+</html>

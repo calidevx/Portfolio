@@ -1,0 +1,259 @@
+/* ===== PROJECTS PAGE — loads AFTER style.css and uses its theme colors (--main, --middle, --light) ===== */
+
+/* highlight "Projects" in the navbar while you are on this page */
+.menu-link[aria-current="page"] {
+    position: relative;
+    color: rgb(var(--accent));
+}
+.menu-link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgb(var(--main)), rgb(var(--light)));
+}
+.mobile-menu a[aria-current="page"] { color: rgb(var(--accent)); }
+
+/* page wrapper (same background as the About section on the home page) */
+.projects-page {
+    min-height: 100svh;
+    padding-top: clamp(100px, 15vh, 160px);
+}
+.projects-page .project-card {
+    transition: opacity .7s ease var(--d, 0ms), translate .7s ease var(--d, 0ms),
+                transform .35s cubic-bezier(.2, .7, .2, 1), border-color .3s ease, box-shadow .3s ease;
+}
+
+/* page title (style.css only styles h2, this page uses an h1) */
+.projects-page .section-head h1 {
+    margin: 14px 0 16px;
+    font-family: "Archivo Black", "Segoe UI", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    line-height: .95;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+}
+
+/* ---------- filter buttons ---------- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+}
+/* these override the global "button" square style from style.css */
+.filters .filter {
+    justify-self: auto;
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 10px 20px;
+    border: 1px solid rgba(var(--light), .25);
+    border-radius: 12px;
+    background: rgba(var(--main), .06);
+    color: var(--muted);
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.filters .filter:hover { color: var(--ink); border-color: rgba(var(--light), .5); }
+.filters .filter.active {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, rgb(var(--main)), rgb(var(--middle)));
+    box-shadow: 0 10px 24px -12px rgba(var(--main), .9);
+}
+.filters .filter:focus-visible { outline: 2px solid rgb(var(--light)); outline-offset: 2px; }
+
+/* ---------- grid ---------- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+/* ---------- project card (glass) ---------- */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    border-radius: 22px;
+    background: radial-gradient(120% 90% at 20% 0%,
+        rgba(var(--middle), .22) 0%,
+        rgba(var(--main), .08) 45%,
+        rgba(255, 255, 255, .03) 100%);
+    border: 1px solid rgba(var(--light), .25);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 30px 70px -34px rgba(var(--main), .55);
+    transition: opacity .7s ease var(--d, 0ms), translate .7s ease var(--d, 0ms),
+                transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(var(--light), .55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 40px 80px -30px rgba(var(--main), .85);
+}
+.project-card[hidden] { display: none !important; }      /* hidden by a filter button */
+
+/* 16:10 image */
+.project-media {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(var(--main), .28), rgba(var(--middle), .08));   /* shows while the image loads */
+}
+.project-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+.project-media::after {                         /* theme-color wash that fades in on hover */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(var(--main), .35), transparent 55%);
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+}
+.project-card:hover .project-media img { transform: scale(1.05); }
+.project-card:hover .project-media::after { opacity: 1; }
+
+/* text */
+.project-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    padding: 18px 6px 6px;
+}
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+}
+.project-type {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgb(var(--light));
+}
+/* status badges (reuse the pulsing badge from style.css) */
+.project-meta .availability { margin: 0; padding: 5px 10px; font-size: .68rem; }
+.availability.wip { --avail: 245, 158, 11; }             /* In progress = amber */
+.availability.academic { --avail: var(--main); }         /* Academic = your theme color */
+.availability.done { --avail: 59, 130, 246; }      /* blue */
+.availability.private { --avail: 148, 163, 184; }  /* gray */
+
+.project-body h3 {
+    margin: 0;
+    font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+    line-height: 1.2;
+}
+.project-body p { max-width: none; font-size: .95rem; line-height: 1.6; }
+
+/* tech chips */
+.tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.tech li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px 6px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(var(--dot), .2);
+    background: rgba(var(--main), .06);
+    font-size: .78rem;
+    font-weight: 600;
+}
+.tech img { width: 18px; height: 18px; object-fit: contain; }
+
+/* buttons sit at the bottom so they line up across cards */
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+.project-actions .btn { padding: 11px 16px; font-size: .76rem; }
+
+/* ---------- featured project: add the word "featured" to a card's class ---------- */
+.project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: center;
+    padding: clamp(14px, 2vw, 22px);
+}
+.project-card.featured .project-body {
+    justify-content: center;
+    padding: clamp(6px, 1.5vw, 18px) clamp(6px, 1.5vw, 22px) clamp(6px, 1.5vw, 18px) 0;
+}
+.project-card.featured .project-body::before {
+    content: "★ Featured project";
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--light), .35);
+    background: rgba(var(--main), .08);
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgb(var(--light));
+}
+.project-card.featured h3 {
+    font-size: clamp(1.7rem, 3vw, 2.7rem);
+    line-height: 1.05;
+}
+.project-card.featured .project-body p { font-size: clamp(.98rem, 1.3vw, 1.1rem); }
+.project-card.featured .project-actions { margin-top: 8px; }
+
+/* empty message when a filter has no projects */
+.no-results { padding: 40px 0; text-align: center; max-width: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+    .project-card.featured { grid-template-columns: 1fr; gap: 0; }
+    .project-card.featured .project-body { padding: 18px 6px 6px; }
+}
+@media (max-width: 640px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .filters .filter { padding: 9px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projects-page .reveal,
+    .project-card,
+    .project-media img { transition: none; }
+    .project-card:hover { transform: none; }
+}
+
