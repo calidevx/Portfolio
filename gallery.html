@@ -99,10 +99,14 @@
                     <div class="filters" role="group" aria-label="Categories" data-group="category">
                         <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
                         <button type="button" class="filter" data-filter="events" aria-pressed="false">Events</button>
-                        <button type="button" class="filter" data-filter="workshops" aria-pressed="false">Workshops</button>
-                        <button type="button" class="filter" data-filter="personal" aria-pressed="false">Personal</button>
-                        <button type="button" class="filter" data-filter="memories" aria-pressed="false">Memories</button>
-                        <button type="button" class="filter" data-filter="academic" aria-pressed="false">Academic</button>
+                        <button type="button" class="filter" data-filter="workshops"
+                            aria-pressed="false">Workshops</button>
+                        <button type="button" class="filter" data-filter="personal"
+                            aria-pressed="false">Personal</button>
+                        <button type="button" class="filter" data-filter="memories"
+                            aria-pressed="false">Memories</button>
+                        <button type="button" class="filter" data-filter="academic"
+                            aria-pressed="false">Academic</button>
                     </div>
                 </div>
 
@@ -112,8 +116,19 @@
                         <button type="button" class="filter" data-filter="photo" aria-pressed="false">Photos</button>
                         <button type="button" class="filter" data-filter="video" aria-pressed="false">Videos</button>
                     </div>
-                    <button type="button" class="sort-btn" id="g-sort" data-order="desc" aria-label="Sorted newest first. Activate to show oldest first">
-                        <svg class="i-down" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg> <svg class="i-up" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                    <button type="button" class="sort-btn" id="g-sort" data-order="desc"
+                        aria-label="Sorted newest first. Activate to show oldest first">
+                        <svg class="i-down" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                        </svg> <svg class="i-up" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m5 12 7-7 7 7" />
+                            <path d="M12 19V5" />
+                        </svg>
                         <span class="sort-label">Newest first</span>
                     </button>
                 </div>
@@ -128,7 +143,7 @@
 
             <div class="masonry" id="masonry">
 
-            <!--
+                <!--
             HOW TO USE THIS GALLERY
             The page sorts everything by data-date (newest first), so you can paste a new item anywhere in this list.
             ADD AN ITEM: copy one whole figure block and paste it here, then change the file name, title, date, category, width and height.
@@ -153,75 +168,266 @@
                VIDEO_ID is the part after v= in the YouTube link. The image can be https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg
             -->
 
-            <figure class="g-item reveal" data-type="photo" data-category="events academic" data-date="2026-03-14">
-                <img src="gallery/photo-01.jpg" alt="Event title one" width="1600" height="1067" loading="lazy">
-                <figcaption><strong>Event title one</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="events personal memories"
+                    data-date="2024-03-02">
+                    <img src="gallery/IMG_4481.jpg" alt="JS PROM" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>JS PROM</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="workshops" data-date="2026-02-20">
-                <img src="gallery/photo-02.jpg" alt="Workshop title" width="1067" height="1600" loading="lazy">
-                <figcaption><strong>Workshop title</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="events memories academic"
+                    data-date="2024-05-18">
+                    <img src="gallery/IMG_8768.jpg" alt="GRADUATION" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>GRADUATION</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="personal" data-date="2026-01-18">
-                <img src="gallery/photo-03.jpg" alt="A personal picture" width="1200" height="1200" loading="lazy">
-                <figcaption><strong>A personal picture</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-10-31">
+                    <img src="gallery/IMG_9163.jpg" alt="BALUARTE" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>BALUARTE</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="video" data-video="gallery/clip-01.mp4" data-duration="0:32" data-category="memories" data-date="2026-01-05">
-                <img src="gallery/clip-01.jpg" alt="Short clip (MP4 file)" width="720" height="1280" loading="lazy">
-                <figcaption><strong>Short clip (MP4 file)</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2023-12-13">
+                    <img src="gallery/p.jpg" alt="LOS BANOS" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>LOS BANOS</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="academic events" data-date="2025-12-12">
-                <img src="gallery/photo-04.jpg" alt="Academic activity" width="1600" height="900" loading="lazy">
-                <figcaption><strong>Academic activity</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal" data-date="2026-12-08">
+                    <img src="gallery/859E1B86-2ECD-4664-8887-DBCA63C51881.jpg" alt="RAVEN" width="828" height="1104"
+                        loading="lazy">
+                    <figcaption><strong>RAVEN</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="personal memories" data-date="2025-11-30">
-                <img src="gallery/photo-05.jpg" alt="A memorable day" width="1200" height="1500" loading="lazy">
-                <figcaption><strong>A memorable day</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-10-31">
+                    <img src="gallery/FullSizeRender.jpg" alt="CALLE CRISOLOGO, VIGAN" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>CALLE CRISOLOGO, VIGAN</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="workshops" data-date="2025-10-22">
-                <img src="gallery/photo-06.jpg" alt="Workshop group photo" width="1600" height="1067" loading="lazy">
-                <figcaption><strong>Workshop group photo</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="events personal memories"
+                    data-date="2024-10-03">
+                    <img src="gallery/IMG_0020.jpg" alt="USL" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>USL</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="video" data-youtube="YOUTUBE_VIDEO_ID" data-duration="3:20" data-category="events" data-date="2025-09-09">
-                <img src="https://img.youtube.com/vi/YOUTUBE_VIDEO_ID/maxresdefault.jpg" alt="Event video (YouTube)" width="1280" height="720" loading="lazy">
-                <figcaption><strong>Event video (YouTube)</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2023-06-23">
+                    <img src="gallery/IMG_0770.jpg" alt="BAGUIO" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>BAGUIO</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="memories" data-date="2025-08-15">
-                <img src="gallery/photo-07.jpg" alt="Memorable experience" width="1067" height="1600" loading="lazy">
-                <figcaption><strong>Memorable experience</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-10-31">
+                    <img src="gallery/IMG_0795.jpg" alt="CALLE CRISOLOGO, VIGAN" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>CALLE CRISOLOGO, VIGAN</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="academic" data-date="2025-06-02">
-                <img src="gallery/photo-08.jpg" alt="Academic recognition" width="1600" height="1000" loading="lazy">
-                <figcaption><strong>Academic recognition</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1099.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="events workshops" data-date="2025-05-17">
-                <img src="gallery/photo-09.jpg" alt="Event and workshop" width="1200" height="1200" loading="lazy">
-                <figcaption><strong>Event and workshop</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1126.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="personal" data-date="2025-04-03">
-                <img src="gallery/photo-10.jpg" alt="Another personal picture" width="1200" height="1500" loading="lazy">
-                <figcaption><strong>Another personal picture</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1147.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="memories" data-date="2025-02-11">
-                <img src="gallery/photo-11.jpg" alt="Memorable moment" width="1600" height="1067" loading="lazy">
-                <figcaption><strong>Memorable moment</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1151.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
 
-            <figure class="g-item reveal" data-type="photo" data-category="academic workshops" data-date="2024-12-20">
-                <img src="gallery/photo-12.jpg" alt="Academic workshop" width="1067" height="1600" loading="lazy">
-                <figcaption><strong>Academic workshop</strong></figcaption>
-            </figure>
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1197.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1227.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1228.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1229.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1231.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1232.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1233.jpg" alt="KAPURPURAWAN ROCK FORMATION" width="1200" height="1600"
+                        loading="lazy">
+                    <figcaption><strong>KAPURPURAWAN ROCK FORMATION</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1252.jpg" alt="BANGUI WINDMILLS" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>BANGUI WINDMILLS</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1416.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1420.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1428.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1429.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1430.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1432.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1436.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1440.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_1500.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2025-11-03">
+                    <img src="gallery/IMG_2667.JPG" alt="ILAGAN SANCTUARY" width="960" height="1280" loading="lazy">
+                    <figcaption><strong>ILAGAN SANCTUARY</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2025-11-03">
+                    <img src="gallery/IMG_2669.JPG" alt="ILAGAN SANCTUARY" width="960" height="1280" loading="lazy">
+                    <figcaption><strong>ILAGAN SANCTUARY</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal" data-date="2026-03-13">
+                    <img src="gallery/IMG_3259.jpg" alt="RAVEN" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>RAVEN</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2023-12-13">
+                    <img src="gallery/IMG_3359.jpg" alt="ENCHANTED KINGDOM" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>ENCHANTED KINGDOM</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_3639.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="" data-date="2026-11-01">
+                    <img src="gallery/IMG_3641.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_3642.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_3647.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_3648.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="personal memories"
+                    data-date="2026-11-01">
+                    <img src="gallery/IMG_3650.jpg" alt="SAUD BEACH" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>SAUD BEACH</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="photo" data-category="events memories" data-date="2024-03-01">
+                    <img src="gallery/IMG_4365.jpg" alt="JS PROM" width="1200" height="1600" loading="lazy">
+                    <figcaption><strong>JS PROM</strong></figcaption>
+                </figure>
+
+                <figure class="g-item reveal" data-type="video" data-video="gallery/IMG_3473.MOV" data-duration="1:31" data-category="personal memories" data-date="2026-11-01">
+                    <img src="gallery/IMG_3473.jpg" alt="BANANA BOAT" width="720" height="1280" loading="lazy">
+                    <figcaption><strong>BANANA BOAT</strong></figcaption>
+                </figure>
 
             </div>
 
@@ -237,7 +443,8 @@
 
             <div class="footer-cta reveal">
                 <div>
-                    <span class="availability"><span class="dot" aria-hidden="true"></span>Available for freelance work</span>
+                    <span class="availability"><span class="dot" aria-hidden="true"></span>Available for freelance
+                        work</span>
                     <h2>LET’S BUILD <span class="grad">SOMETHING</span></h2>
                     <p>Have a project in mind? Let’s talk.</p>
                 </div>
@@ -276,8 +483,8 @@
                             <path d="M9 18c-4.51 2-5-2-7-2" />
                         </svg>
                     </a>
-                    <a class="icon-btn" href="https://www.linkedin.com/in/jhuncarlogarro/" target="_blank" rel="noopener"
-                        aria-label="LinkedIn">
+                    <a class="icon-btn" href="https://www.linkedin.com/in/jhuncarlogarro/" target="_blank"
+                        rel="noopener" aria-label="LinkedIn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -312,9 +519,22 @@
     <!-- VIEWER (lightbox): you do not need to edit this -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery viewer" hidden>
         <div class="lb-backdrop"></div>
-        <button type="button" class="lb-btn lb-close" aria-label="Close viewer"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-        <button type="button" class="lb-btn lb-nav lb-prev" aria-label="Previous"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button type="button" class="lb-btn lb-nav lb-next" aria-label="Next"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="lb-btn lb-close" aria-label="Close viewer"><svg xmlns="http://www.w3.org/2000/svg"
+                width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+            </svg></button>
+        <button type="button" class="lb-btn lb-nav lb-prev" aria-label="Previous"><svg
+                xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+            </svg></button>
+        <button type="button" class="lb-btn lb-nav lb-next" aria-label="Next"><svg xmlns="http://www.w3.org/2000/svg"
+                width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6" />
+            </svg></button>
         <figure class="lb-figure">
             <div class="lb-stage"></div>
             <figcaption class="lb-caption">

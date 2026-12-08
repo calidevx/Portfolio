@@ -1,329 +1,1277 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gallery Helper</title>
-<style>
-  :root {
-    --bg: #f6f7f9; --card: #ffffff; --text: #1b1f24; --muted: #667085;
-    --line: #dde1e7; --accent: #6d4aff; --accent-text: #ffffff; --code-bg: #10131a; --code-text: #d7def0;
-    --ok: #1a7f4b; --warn: #b54708;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0e1015; --card: #171a21; --text: #e8eaf0; --muted: #98a2b3;
-      --line: #2a2f3a; --accent: #8b73ff; --accent-text: #0e1015; --code-bg: #0a0c10; --code-text: #d7def0;
-      --ok: #4ade80; --warn: #fdb022;
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 80px; }
-  h1 { margin: 0 0 4px; font-size: 1.6rem; }
-  .sub { color: var(--muted); margin: 0 0 20px; }
-  .drop { border: 2px dashed var(--line); border-radius: 14px; padding: 36px 16px; text-align: center; background: var(--card); cursor: pointer; transition: .15s; }
-  .drop.over, .drop:hover { border-color: var(--accent); }
-  .drop strong { display: block; font-size: 1.05rem; }
-  .drop span { color: var(--muted); font-size: .9rem; }
-  .settings { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; align-items: end; }
-  label.f { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); }
-  input[type=text], input[type=date], textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
-  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
-  textarea { resize: vertical; min-height: 40px; }
-  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 8px 14px; }
-  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
-  button:hover { filter: brightness(1.06); }
-  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 16px; }
-  .bar .spacer { flex: 1; }
-  .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 140px 1fr; gap: 14px; }
-  @media (max-width: 640px) { .item { grid-template-columns: 1fr; } }
-  .thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--bg); display: block; }
-  .meta { font-size: .8rem; color: var(--muted); margin-top: 6px; word-break: break-all; }
-  .grid2 { display: grid; grid-template-columns: 1fr 160px; gap: 10px; }
-  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
-  .cats { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0; font-size: .9rem; }
-  .cats label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
-  pre { margin: 10px 0 0; padding: 12px; background: var(--code-bg); color: var(--code-text); border-radius: 10px; overflow-x: auto; font-size: .78rem; line-height: 1.5; white-space: pre; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
-  .note { font-size: .8rem; color: var(--warn); }
-  .ok { color: var(--ok); font-size: .85rem; }
-  .err { border-color: var(--warn); }
-  .hint { color: var(--muted); font-size: .85rem; margin-top: 4px; }
-  .hidden { display: none !important; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery helper</title>
+    <style>
+        :root {
+            --bg: #f3f5f9; --card: #ffffff; --ink: #14213d; --muted: #5a6783; --line: rgba(20, 33, 61, .16);
+            --accent: #fa2506; --accent-ink: #ffffff;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #0e0e10; --card: #17171b; --ink: #eef2ff; --muted: #9aa7c7; --line: rgba(255, 255, 255, .16); }
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+        .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+        h1 { margin: 0 0 6px; font-size: 1.8rem; }
+        h2 { margin: 28px 0 10px; font-size: 1.05rem; }
+        p { margin: 0 0 12px; color: var(--muted); }
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+        label { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+        input[type="text"], input[type="date"], input[type="number"] {
+            width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px;
+            background: transparent; color: var(--ink); font: inherit;
+        }
+        button {
+            padding: 9px 16px; border: 1px solid var(--line); border-radius: 9px; background: transparent;
+            color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+        }
+        button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+        button:hover { filter: brightness(1.08); }
+        button:disabled { opacity: .6; cursor: wait; }
+        .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+        .row > * { flex: 1 1 220px; }
+        .row > button { flex: 0 0 auto; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--line);
+                border-radius: 999px; font-size: .82rem; font-weight: 500; color: var(--ink); letter-spacing: 0; cursor: pointer; }
+        .chip input { margin: 0; accent-color: var(--accent); }
+
+        #drop {
+            display: grid; place-items: center; gap: 4px; padding: 38px 18px; margin-top: 14px; text-align: center;
+            border: 2px dashed var(--line); border-radius: 14px; cursor: pointer; color: var(--muted);
+        }
+        #drop.over { border-color: var(--accent); background: rgba(250, 37, 6, .06); color: var(--ink); }
+        #drop strong { color: var(--ink); font-size: 1.05rem; }
+
+        #msg { margin-top: 10px; color: #d97706; font-size: .9rem; white-space: pre-line; }
+        #msg:empty { display: none; }
+        #progress { margin-top: 8px; color: var(--accent); font-weight: 600; font-size: .9rem; }
+
+        .entry { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; padding: 14px; margin-top: 12px;
+                 background: var(--card); border: 1px solid var(--line); border-radius: 14px; align-items: start; }
+        .thumb { width: 120px; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: rgba(128, 128, 128, .15); }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .fields { display: grid; gap: 10px; min-width: 0; }
+        .fields .two { display: grid; grid-template-columns: 1fr 200px; gap: 10px; }
+        .meta { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
+        .poster { font-size: .88rem; color: var(--muted); }
+        .poster a { color: var(--accent); font-weight: 600; }
+        .remove { padding: 4px 10px; font-size: 1.1rem; line-height: 1; }
+
+        textarea { width: 100%; min-height: 260px; margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px;
+                   background: var(--card); color: var(--ink); font: .82rem/1.5 ui-monospace, Consolas, monospace; resize: vertical; }
+        .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 26px; }
+        .listbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        ol { margin: 0 0 8px; padding-left: 20px; color: var(--muted); }
+        ol li { margin-bottom: 4px; }
+        code { background: rgba(128, 128, 128, .18); padding: 1px 6px; border-radius: 5px; font-size: .85em; }
+
+        @media (max-width: 640px) {
+            .entry { grid-template-columns: 84px 1fr; }
+            .thumb { width: 84px; }
+            .remove { grid-column: 2; justify-self: end; }
+            .fields .two { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
+
 <body>
-<div class="wrap">
-  <h1>Gallery Helper</h1>
-  <p class="sub">Drop your photos and videos. It reads each file's real size (and video length) in your browser. Nothing is uploaded.</p>
+    <div class="wrap">
+        <h1>Gallery helper</h1>
+        <p>Drop your photos and videos here. It resizes the photos, turns HEIC photos into JPG, and writes the HTML blocks for <code>gallery.html</code>. Your files are never uploaded. Everything happens inside your browser.</p>
 
-  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop photos and videos">
-    <strong>Drag your photos and videos here</strong>
-    <span>or click to choose files</span>
-    <input type="file" id="picker" accept="image/*,video/*" multiple class="hidden">
-  </div>
+        <div class="card">
+            <ol>
+                <li>Drop your files below. HEIC photos are converted to JPG and every photo is resized (see the setting below).</li>
+                <li>Fill in a title, a date and the categories for each item.</li>
+                <li>Click <b>Download all as ZIP</b>, unzip it, and put the files in your <code>gallery</code> folder. Video files (MP4) are not changed, so copy those into the folder yourself.</li>
+                <li>Copy the blocks at the bottom and paste them inside the gallery grid in <code>gallery.html</code>.</li>
+            </ol>
+            <p style="margin:0">The first HEIC photo loads a small converter from the internet, so be online for that. Tip: avoid spaces in file names.</p>
+        </div>
 
-  <div class="settings">
-    <label class="f" style="min-width:200px">Folder path in the blocks
-      <input type="text" id="folder" value="gallery/">
-    </label>
-    <label class="f">Default category for new files
-      <select id="defCat" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)">
-        <option value="">(none)</option>
-        <option value="events">Events</option>
-        <option value="workshops">Workshops</option>
-        <option value="personal">Personal pictures</option>
-        <option value="memories">Memorable experiences</option>
-        <option value="academic">Academic</option>
-      </select>
-    </label>
-  </div>
+        <h2>Settings</h2>
+        <div class="card">
+            <div class="row">
+                <label>Folder where the files will be
+                    <input type="text" id="folder" value="gallery/">
+                </label>
+                <label>Resize photos so the longest side is at most (px). Use 0 to keep the original size
+                    <input type="number" id="maxSide" value="1600" min="0" step="100">
+                </label>
+            </div>
+            <label style="margin-top:14px">Categories applied to newly added files
+                <div class="chips" id="defaultCats"></div>
+            </label>
+        </div>
 
-  <div class="bar hidden" id="bar">
-    <button class="primary" id="copyAll">Copy all blocks</button>
-    <button id="clear">Clear list</button>
-    <span class="ok" id="allMsg"></span>
-    <span class="spacer"></span>
-    <span class="hint" id="count"></span>
-  </div>
+        <h2>Add files</h2>
+        <div id="drop" tabindex="0" role="button" aria-label="Choose photos and videos">
+            <strong>Drop photos and videos here</strong>
+            <span>JPG, PNG, WEBP, HEIC, MP4 and more. Or click to choose them.</span>
+        </div>
+        <input type="file" id="picker" multiple accept="image/*,video/*,.heic,.heif" hidden>
+        <div id="progress" role="status"></div>
+        <div id="msg" role="status"></div>
 
-  <div id="list"></div>
+        <div class="card" style="margin-top:14px">
+            <div class="row">
+                <label>Add a YouTube video (paste the link or the video ID)
+                    <input type="text" id="yt" placeholder="https://www.youtube.com/watch?v=...">
+                </label>
+                <button type="button" id="ytAdd">Add YouTube video</button>
+            </div>
+        </div>
 
-  <p class="hint hidden" id="tip">Put the files in your <code>gallery</code> folder next to <code>gallery.html</code>, then paste the blocks inside <code>&lt;div class="masonry" id="masonry"&gt;</code>. For videos, the cover image is named like the video with <code>.jpg</code>; use "Download cover" to make it.</p>
-</div>
+        <div class="listbar">
+            <h2>Your items <span id="count" style="color:var(--muted);font-weight:500"></span></h2>
+            <button type="button" id="zip" class="primary" hidden>Download all as ZIP</button>
+        </div>
+        <div id="list"></div>
 
-<script>
-(function () {
-  var CATS = [
-    ['events', 'Events'], ['workshops', 'Workshops'], ['personal', 'Personal pictures'],
-    ['memories', 'Memorable experiences'], ['academic', 'Academic']
-  ];
-  var items = [];
-  var uid = 0;
+        <div class="bar">
+            <h2 style="margin:0">Blocks to paste into gallery.html</h2>
+            <div>
+                <button type="button" id="clear">Clear all</button>
+                <button type="button" id="copy" class="primary">Copy all</button>
+            </div>
+        </div>
+        <textarea id="out" readonly spellcheck="false" placeholder="Your blocks will appear here."></textarea>
+    </div>
 
-  var drop = document.getElementById('drop');
-  var picker = document.getElementById('picker');
-  var list = document.getElementById('list');
-  var bar = document.getElementById('bar');
-  var tip = document.getElementById('tip');
+    
+    <script>
+    (function () {
+        var CATS = [
+            ['events', 'Events'],
+            ['workshops', 'Workshops'],
+            ['personal', 'Personal pictures'],
+            ['memories', 'Memorable experiences'],
+            ['academic', 'Academic']
+        ];
 
-  drop.addEventListener('click', function () { picker.click(); });
-  drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); picker.click(); } });
-  picker.addEventListener('change', function () { addFiles(picker.files); picker.value = ''; });
-  ['dragenter', 'dragover'].forEach(function (ev) {
-    document.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
-  });
-  ['dragleave', 'drop'].forEach(function (ev) {
-    document.addEventListener(ev, function (e) { e.preventDefault(); if (ev === 'drop' || e.target === document.documentElement) drop.classList.remove('over'); });
-  });
-  document.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+        var HEIC_LIB = 'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/iife/heic-to.js';
+        var ZIP_LIB = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
+        var EXIF_LIB = 'https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js';
 
-  document.getElementById('folder').addEventListener('input', renderAllOutputs);
-  document.getElementById('clear').addEventListener('click', function () {
-    items.forEach(function (it) { URL.revokeObjectURL(it.url); });
-    items = []; list.innerHTML = ''; refreshChrome();
-  });
-  document.getElementById('copyAll').addEventListener('click', function () {
-    var text = items.filter(function (i) { return !i.error; }).map(buildBlock).join('\n\n');
-    copy(text, document.getElementById('allMsg'));
-  });
+        var list = document.getElementById('list');
+        var out = document.getElementById('out');
+        var countEl = document.getElementById('count');
+        var folderEl = document.getElementById('folder');
+        var maxEl = document.getElementById('maxSide');
+        var msgEl = document.getElementById('msg');
+        var progEl = document.getElementById('progress');
+        var zipBtn = document.getElementById('zip');
+        var drop = document.getElementById('drop');
+        var picker = document.getElementById('picker');
 
-  function esc(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  function isoDate(ms) {
-    var d = new Date(ms);
-    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  }
-  function fmtDuration(sec) {
-    sec = Math.round(sec);
-    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-    return h > 0 ? h + ':' + pad(m) + ':' + pad(s) : m + ':' + pad(s);
-  }
-  function baseName(name) { return name.replace(/\.[^.]+$/, ''); }
-  function guessTitle(name) {
-    return baseName(name).replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
-  }
-  function folder() {
-    var f = document.getElementById('folder').value.trim();
-    if (f && !/\/$/.test(f)) f += '/';
-    return f;
-  }
+        var entries = [];
+        var warns = [];
+        var loaded = {};
 
-  function addFiles(fileList) {
-    Array.prototype.slice.call(fileList).forEach(function (file) {
-      var isVideo = file.type.indexOf('video/') === 0;
-      var isImage = file.type.indexOf('image/') === 0;
-      if (!isVideo && !isImage) return;
-      var it = {
-        id: ++uid, file: file, type: isVideo ? 'video' : 'photo', url: URL.createObjectURL(file),
-        w: 0, h: 0, duration: '', title: guessTitle(file.name), desc: '',
-        date: isoDate(file.lastModified), cats: {}, error: '', poster: null
-      };
-      var dc = document.getElementById('defCat').value;
-      if (dc) it.cats[dc] = true;
-      items.push(it);
-      var el = renderItem(it);
-      list.appendChild(el);
-      it.el = el;
-      refreshChrome();
-      readMeta(it);
-    });
-  }
+        /* ---------- small helpers ---------- */
 
-  function readMeta(it) {
-    if (it.type === 'photo') {
-      var img = new Image();
-      img.onload = function () { it.w = img.naturalWidth; it.h = img.naturalHeight; updateItem(it); };
-      img.onerror = function () {
-        it.error = 'The browser could not read this image (HEIC files often cannot be read). Convert it to JPG first.';
-        updateItem(it);
-      };
-      img.src = it.url;
-    } else {
-      var v = document.createElement('video');
-      v.preload = 'metadata'; v.muted = true; v.playsInline = true;
-      v.onloadedmetadata = function () {
-        it.w = v.videoWidth; it.h = v.videoHeight; it.duration = fmtDuration(v.duration);
-        updateItem(it);
-        // grab a cover frame
-        v.currentTime = Math.min(1, v.duration / 2 || 0);
-      };
-      v.onseeked = function () {
-        try {
-          var c = document.createElement('canvas');
-          c.width = v.videoWidth; c.height = v.videoHeight;
-          c.getContext('2d').drawImage(v, 0, 0);
-          c.toBlob(function (b) {
-            if (!b) return;
-            it.poster = b;
-            var t = it.el.querySelector('.thumb');
-            t.src = URL.createObjectURL(b);
-            it.el.querySelector('.dlposter').classList.remove('hidden');
-          }, 'image/jpeg', 0.88);
-        } catch (e) {}
-      };
-      v.onerror = function () {
-        it.error = 'The browser could not read this video. MP4 (H.264) works best.';
-        updateItem(it);
-      };
-      v.src = it.url;
-    }
-  }
+        function esc(s) {
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
 
-  function renderItem(it) {
-    var el = document.createElement('div');
-    el.className = 'item';
-    var catsHtml = CATS.map(function (c) {
-      return '<label><input type="checkbox" data-cat="' + c[0] + '"' + (it.cats[c[0]] ? ' checked' : '') + '> ' + c[1] + '</label>';
-    }).join('');
-    el.innerHTML =
-      '<div>' +
-        '<img class="thumb" alt="" ' + (it.type === 'photo' ? 'src="' + it.url + '"' : '') + '>' +
-        '<div class="meta"></div>' +
-      '</div>' +
-      '<div>' +
-        '<div class="grid2">' +
-          '<label class="f">Title<input type="text" data-k="title" value="' + esc(it.title) + '"></label>' +
-          '<label class="f">Date<input type="date" data-k="date" value="' + esc(it.date) + '"></label>' +
-        '</div>' +
-        '<div class="cats">' + catsHtml + '</div>' +
-        '<label class="f">Caption (optional, shows inside the viewer)<textarea data-k="desc" rows="1"></textarea></label>' +
-        '<div class="note err-msg"></div>' +
-        '<pre></pre>' +
-        '<div class="row">' +
-          '<button class="primary copy">Copy block</button>' +
-          '<button class="dlposter hidden">Download cover (' + esc(baseName(it.file.name)) + '.jpg)</button>' +
-          '<button class="remove">Remove</button>' +
-          '<span class="ok msg"></span>' +
-        '</div>' +
-      '</div>';
+        function ymd(d) {
+            var m = d.getMonth() + 1;
+            var day = d.getDate();
 
-    el.addEventListener('input', function (e) {
-      var t = e.target;
-      if (t.dataset.k) it[t.dataset.k] = t.value;
-      if (t.dataset.cat) it.cats[t.dataset.cat] = t.checked;
-      renderOutput(it);
-    });
-    el.querySelector('.copy').addEventListener('click', function () { copy(buildBlock(it), el.querySelector('.msg')); });
-    el.querySelector('.remove').addEventListener('click', function () {
-      URL.revokeObjectURL(it.url);
-      items = items.filter(function (x) { return x !== it; });
-      el.remove(); refreshChrome();
-    });
-    el.querySelector('.dlposter').addEventListener('click', function () {
-      if (!it.poster) return;
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(it.poster);
-      a.download = baseName(it.file.name) + '.jpg';
-      document.body.appendChild(a); a.click(); a.remove();
-    });
-    el._it = it;
-    it.el = el;
-    updateItem(it);
-    return el;
-  }
+            return d.getFullYear() + '-' +
+                (m < 10 ? '0' : '') + m + '-' +
+                (day < 10 ? '0' : '') + day;
+        }
 
-  function updateItem(it) {
-    var el = it.el;
-    var meta = it.file.name + '<br>' + (it.w ? it.w + ' × ' + it.h + ' px' : 'reading size…') +
-      (it.type === 'video' && it.duration ? ' · ' + it.duration : '') +
-      ' · ' + (it.file.size / 1048576).toFixed(2) + ' MB';
-    el.querySelector('.meta').innerHTML = meta.replace(it.file.name, esc(it.file.name));
-    el.querySelector('.err-msg').textContent = it.error;
-    el.classList.toggle('err', !!it.error);
-    renderOutput(it);
-  }
+        // Used for MP4/MOV timestamps stored in UTC.
+        function ymdUTC(d) {
+            var m = d.getUTCMonth() + 1;
+            var day = d.getUTCDate();
 
-  function buildBlock(it) {
-    var f = folder();
-    var cats = CATS.map(function (c) { return c[0]; }).filter(function (c) { return it.cats[c]; }).join(' ');
-    var title = it.title || 'Untitled';
-    var attrs = ['class="g-item reveal"', 'data-type="' + it.type + '"'];
-    if (it.type === 'video') {
-      attrs.push('data-video="' + esc(f + it.file.name) + '"');
-      attrs.push('data-duration="' + esc(it.duration || '0:00') + '"');
-    }
-    attrs.push('data-category="' + esc(cats) + '"');
-    if (it.date) attrs.push('data-date="' + esc(it.date) + '"');
-    if (it.desc.trim()) attrs.push('data-desc="' + esc(it.desc.trim()) + '"');
-    var imgSrc = it.type === 'video' ? f + baseName(it.file.name) + '.jpg' : f + it.file.name;
-    return '<figure ' + attrs.join(' ') + '>\n' +
-      '    <img src="' + esc(imgSrc) + '" alt="' + esc(title) + '" width="' + (it.w || 0) + '" height="' + (it.h || 0) + '" loading="lazy">\n' +
-      '    <figcaption><strong>' + esc(title) + '</strong></figcaption>\n' +
-      '</figure>';
-  }
+            return d.getUTCFullYear() + '-' +
+                (m < 10 ? '0' : '') + m + '-' +
+                (day < 10 ? '0' : '') + day;
+        }
 
-  function renderOutput(it) {
-    var pre = it.el.querySelector('pre');
-    pre.textContent = it.error ? '' : buildBlock(it);
-    pre.classList.toggle('hidden', !!it.error);
-    it.el.querySelector('.copy').disabled = !!it.error;
-  }
-  function renderAllOutputs() { items.forEach(renderOutput); }
+        function base(name) {
+            return name.replace(/\.[^.]+$/, '');
+        }
 
-  function refreshChrome() {
-    var has = items.length > 0;
-    bar.classList.toggle('hidden', !has);
-    tip.classList.toggle('hidden', !has);
-    document.getElementById('count').textContent = items.length + (items.length === 1 ? ' file' : ' files');
-  }
+        function ext(name) {
+            var m = name.match(/\.[^.]+$/);
+            return m ? m[0] : '';
+        }
 
-  function copy(text, msgEl) {
-    function done() { msgEl.textContent = 'Copied!'; setTimeout(function () { msgEl.textContent = ''; }, 1800); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else fallback();
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { msgEl.textContent = 'Copy failed, select the text manually.'; }
-      ta.remove();
-    }
-  }
-})();
-</script>
+        function nice(name) {
+            var n = base(name).replace(/[-_]+/g, ' ').trim();
+            return n ? n.charAt(0).toUpperCase() + n.slice(1) : 'Untitled';
+        }
+
+        function fmtDur(s) {
+            s = Math.round(s);
+            var m = Math.floor(s / 60);
+            var r = s % 60;
+            return m + ':' + (r < 10 ? '0' : '') + r;
+        }
+
+        function folder() {
+            var f = folderEl.value.trim().replace(/\\/g, '/');
+            if (f && f.charAt(f.length - 1) !== '/') f += '/';
+            return f;
+        }
+
+        function addWarn(t) {
+            warns.push(t);
+            msgEl.textContent = warns.join('\n');
+        }
+
+        function clearWarn() {
+            warns = [];
+            msgEl.textContent = '';
+        }
+
+        function unique(name) {
+            var n = name;
+            var i = 2;
+
+            while (entries.some(function (e) {
+                return e.name === n || e.posterName === n;
+            })) {
+                n = base(name) + '-' + i + ext(name);
+                i++;
+            }
+
+            return n;
+        }
+
+        function isHeic(f) {
+            return /\.(heic|heif)$/i.test(f.name) ||
+                /image\/hei[cf]/i.test(f.type);
+        }
+
+        function hasFile(e) {
+            return (e.kind === 'photo' && e.changed) ||
+                (e.kind === 'video' && e.posterBlob);
+        }
+
+        function loadScript(url) {
+            if (loaded[url]) return loaded[url];
+
+            loaded[url] = new Promise(function (res, rej) {
+                var s = document.createElement('script');
+                s.src = url;
+                s.onload = res;
+
+                s.onerror = function () {
+                    delete loaded[url];
+                    rej(new Error('Could not load ' + url));
+                };
+
+                document.head.appendChild(s);
+            });
+
+            return loaded[url];
+        }
+
+        /* ---------- original date extraction ---------- */
+
+        function parseMetadataDate(value) {
+            if (!value) return null;
+
+            if (value instanceof Date) {
+                return isNaN(value.getTime()) ? null : value;
+            }
+
+            if (typeof value === 'number') {
+                var numericDate = new Date(value);
+                return isNaN(numericDate.getTime()) ? null : numericDate;
+            }
+
+            if (typeof value === 'string') {
+                var s = value.trim();
+
+                // Convert EXIF format: 2024:05:20 14:30:00
+                if (/^\d{4}:\d{2}:\d{2}/.test(s)) {
+                    s = s.replace(
+                        /^(\d{4}):(\d{2}):(\d{2})/,
+                        '$1-$2-$3'
+                    ).replace(' ', 'T');
+                }
+
+                var d = new Date(s);
+                return isNaN(d.getTime()) ? null : d;
+            }
+
+            return null;
+        }
+
+        async function getPhotoDate(file) {
+            try {
+                await loadScript(EXIF_LIB);
+
+                if (window.exifr && window.exifr.parse) {
+                    var meta = await window.exifr.parse(file);
+
+                    if (meta) {
+                        var candidates = [
+                            meta.DateTimeOriginal,
+                            meta.CreateDate,
+                            meta.DateCreated,
+                            meta.MediaCreateDate,
+                            meta.ModifyDate
+                        ];
+
+                        for (var i = 0; i < candidates.length; i++) {
+                            var d = parseMetadataDate(candidates[i]);
+
+                            if (d) {
+                                return {
+                                    date: ymd(d),
+                                    source: 'Original photo metadata'
+                                };
+                            }
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn('Photo metadata could not be read:', file.name, err);
+            }
+
+            return {
+                date: ymd(new Date(file.lastModified)),
+                source: 'File date (fallback)'
+            };
+        }
+
+        /*
+        MP4 and MOV files use an ISO Base Media File Format structure.
+        The movie header (mvhd) contains a creation timestamp.
+
+        The timestamp is stored as seconds since January 1, 1904.
+        */
+
+        async function getVideoDate(file) {
+            try {
+                var size = file.size;
+                var offset = 0;
+                var moov = null;
+
+                // Find the movie container without reading the entire video.
+                while (offset + 8 <= size) {
+                    var header = await file.slice(offset, offset + 16).arrayBuffer();
+                    var view = new DataView(header);
+
+                    var atomSize = view.getUint32(0);
+                    var atomType = String.fromCharCode(
+                        view.getUint8(4),
+                        view.getUint8(5),
+                        view.getUint8(6),
+                        view.getUint8(7)
+                    );
+
+                    var headerSize = 8;
+                    var actualSize = atomSize;
+
+                    if (atomSize === 1) {
+                        if (header.byteLength < 16) break;
+
+                        var largeSize = view.getBigUint64(8);
+
+                        if (largeSize > BigInt(Number.MAX_SAFE_INTEGER)) break;
+
+                        actualSize = Number(largeSize);
+                        headerSize = 16;
+                    } else if (atomSize === 0) {
+                        actualSize = size - offset;
+                    }
+
+                    if (actualSize < headerSize || offset + actualSize > size) {
+                        break;
+                    }
+
+                    if (atomType === 'moov') {
+                        moov = await file.slice(
+                            offset + headerSize,
+                            offset + actualSize
+                        ).arrayBuffer();
+                        break;
+                    }
+
+                    offset += actualSize;
+                }
+
+                if (moov) {
+                    var view = new DataView(moov);
+
+                    function findMovieHeader(start, end, depth) {
+                        if (depth > 12) return null;
+
+                        var pos = start;
+
+                        while (pos + 8 <= end) {
+                            var boxSize = view.getUint32(pos);
+                            var boxType = String.fromCharCode(
+                                view.getUint8(pos + 4),
+                                view.getUint8(pos + 5),
+                                view.getUint8(pos + 6),
+                                view.getUint8(pos + 7)
+                            );
+
+                            var boxHeader = 8;
+                            var actualSize = boxSize;
+
+                            if (boxSize === 1) {
+                                if (pos + 16 > end) break;
+
+                                var large = view.getBigUint64(pos + 8);
+
+                                if (large > BigInt(Number.MAX_SAFE_INTEGER)) break;
+
+                                actualSize = Number(large);
+                                boxHeader = 16;
+                            } else if (boxSize === 0) {
+                                actualSize = end - pos;
+                            }
+
+                            if (
+                                actualSize < boxHeader ||
+                                pos + actualSize > end
+                            ) {
+                                break;
+                            }
+
+                            var content = pos + boxHeader;
+                            var boxEnd = pos + actualSize;
+
+                            if (boxType === 'mvhd') {
+                                var version = view.getUint8(content);
+
+                                var seconds;
+
+                                if (version === 1) {
+                                    seconds = Number(view.getBigUint64(content + 4));
+                                } else {
+                                    seconds = view.getUint32(content + 4);
+                                }
+
+                                // Zero means no useful creation timestamp.
+                                if (seconds > 0) {
+                                    var unixSeconds = seconds - 2082844800;
+                                    var date = new Date(unixSeconds * 1000);
+
+                                    if (!isNaN(date.getTime())) {
+                                        return date;
+                                    }
+                                }
+                            }
+
+                            // Containers that can contain other MP4 boxes.
+                            var containers = [
+                                'moov', 'trak', 'mdia', 'minf',
+                                'stbl', 'udta', 'mvex', 'moof',
+                                'traf', 'mfra', 'skip'
+                            ];
+
+                            if (boxType === 'meta') {
+                                // The meta box has a 4-byte full-box header.
+                                var result = findMovieHeader(
+                                    content + 4,
+                                    boxEnd,
+                                    depth + 1
+                                );
+
+                                if (result) return result;
+                            } else if (containers.indexOf(boxType) !== -1) {
+                                var result = findMovieHeader(
+                                    content,
+                                    boxEnd,
+                                    depth + 1
+                                );
+
+                                if (result) return result;
+                            }
+
+                            pos = boxEnd;
+                        }
+
+                        return null;
+                    }
+
+                    var movieDate = findMovieHeader(0, moov.byteLength, 0);
+
+                    if (movieDate) {
+                        return {
+                            date: ymdUTC(movieDate),
+                            source: 'Original video metadata'
+                        };
+                    }
+
+                    // Some MOV files store a readable creation date in their
+                    // metadata instead of a useful movie-header timestamp.
+                    var bytes = new Uint8Array(moov);
+                    var text = '';
+
+                    for (var i = 0; i < bytes.length; i++) {
+                        text += String.fromCharCode(bytes[i]);
+                    }
+
+                    var match = text.match(
+                        /(?:19|20)\d{2}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?/
+                    );
+
+                    if (match) {
+                        var metadataDate = parseMetadataDate(match[0]);
+
+                        if (metadataDate) {
+                            return {
+                                date: ymd(metadataDate),
+                                source: 'Original video metadata'
+                            };
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn('Video metadata could not be read:', file.name, err);
+            }
+
+            return {
+                date: ymd(new Date(file.lastModified)),
+                source: 'File date (fallback)'
+            };
+        }
+
+        /* ---------- default category checkboxes ---------- */
+
+        var defaultBox = document.getElementById('defaultCats');
+
+        CATS.forEach(function (c) {
+            var l = document.createElement('label');
+            l.className = 'chip';
+            l.innerHTML = '<input type="checkbox" id="dc-' +
+                c[0] + '"> ' + c[1];
+
+            defaultBox.appendChild(l);
+        });
+
+        function defaultCats() {
+            return CATS.filter(function (c) {
+                return document.getElementById('dc-' + c[0]).checked;
+            }).map(function (c) {
+                return c[0];
+            });
+        }
+
+        /* ---------- HTML block for one item ---------- */
+
+        function block(e) {
+            var f = folder();
+            var attrs;
+            var src;
+
+            if (e.kind === 'photo') {
+                attrs = 'data-type="photo"';
+                src = f + encodeURI(e.name);
+            } else if (e.kind === 'video') {
+                attrs = 'data-type="video" data-video="' +
+                    f + encodeURI(e.name) + '"' +
+                    (e.dur ? ' data-duration="' + esc(e.dur) + '"' : '');
+
+                src = f + encodeURI(e.posterName);
+            } else {
+                attrs = 'data-type="video" data-youtube="' +
+                    esc(e.id) + '"' +
+                    (e.dur ? ' data-duration="' + esc(e.dur) + '"' : '');
+
+                src = 'https://img.youtube.com/vi/' +
+                    esc(e.id) + '/maxresdefault.jpg';
+            }
+
+            return '<figure class="g-item reveal" ' + attrs +
+                ' data-category="' + e.cats.join(' ') + '"' +
+                (e.date ? ' data-date="' + esc(e.date) + '"' : '') + '>\n' +
+                '    <img src="' + src + '" alt="' + esc(e.title) +
+                '" width="' + e.w + '" height="' + e.h +
+                '" loading="lazy">\n' +
+                '    <figcaption><strong>' + esc(e.title) +
+                '</strong></figcaption>\n' +
+                '</figure>';
+        }
+
+        function rebuild() {
+            out.value = entries.map(block).join('\n\n');
+            countEl.textContent = entries.length ?
+                '(' + entries.length + ')' : '';
+
+            zipBtn.hidden = !entries.some(hasFile);
+        }
+
+        /* ---------- one row in the list ---------- */
+
+        function addEntry(e) {
+            entries.push(e);
+
+            var el = document.createElement('div');
+            el.className = 'entry';
+
+            var thumb = document.createElement('div');
+            thumb.className = 'thumb';
+
+            var timg = document.createElement('img');
+            timg.alt = '';
+
+            if (e.preview) timg.src = e.preview;
+
+            thumb.appendChild(timg);
+
+            e.setPreview = function (u) {
+                timg.src = u;
+            };
+
+            var fields = document.createElement('div');
+            fields.className = 'fields';
+
+            var meta = document.createElement('div');
+            meta.className = 'meta';
+
+            function updateMeta() {
+                var kind = e.kind === 'photo' ? 'Photo' :
+                    e.kind === 'video' ? 'Video file' : 'YouTube';
+
+                var file = e.srcName && e.srcName !== e.name ?
+                    e.srcName + ' → ' + e.name : (e.name || '');
+
+                meta.textContent = kind + ' · ' + e.w + ' × ' + e.h +
+                    (file ? ' · ' + file : '') +
+                    (e.kind === 'video' && e.dur ? ' · ' + e.dur : '');
+            }
+
+            updateMeta();
+            fields.appendChild(meta);
+
+            var two = document.createElement('div');
+            two.className = 'two';
+
+            var lt = document.createElement('label');
+            lt.textContent = 'Title';
+
+            var ti = document.createElement('input');
+            ti.type = 'text';
+            ti.value = e.title;
+
+            ti.addEventListener('input', function () {
+                e.title = ti.value;
+                rebuild();
+            });
+
+            lt.appendChild(ti);
+
+            var ld = document.createElement('label');
+            ld.textContent = 'Date';
+
+            var di = document.createElement('input');
+            di.type = 'date';
+            di.value = e.date;
+
+            di.addEventListener('input', function () {
+                e.date = di.value;
+                rebuild();
+            });
+
+            ld.appendChild(di);
+
+            two.appendChild(lt);
+            two.appendChild(ld);
+            fields.appendChild(two);
+
+            var chips = document.createElement('div');
+            chips.className = 'chips';
+
+            CATS.forEach(function (c) {
+                var l = document.createElement('label');
+                l.className = 'chip';
+
+                var cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = e.cats.indexOf(c[0]) > -1;
+
+                cb.addEventListener('change', function () {
+                    e.cats = CATS.map(function (x) {
+                        return x[0];
+                    }).filter(function (k) {
+                        return k === c[0] ?
+                            cb.checked : e.cats.indexOf(k) > -1;
+                    });
+
+                    rebuild();
+                });
+
+                l.appendChild(cb);
+                l.appendChild(document.createTextNode(' ' + c[1]));
+                chips.appendChild(l);
+            });
+
+            fields.appendChild(chips);
+
+            if (e.kind === 'photo' && e.changed) {
+                var note = document.createElement('div');
+                note.className = 'poster';
+
+                var a = document.createElement('a');
+                a.href = e.preview;
+                a.download = e.name;
+                a.textContent = 'Download ' + e.name;
+
+                note.appendChild(document.createTextNode('Converted or resized. '));
+                note.appendChild(a);
+                fields.appendChild(note);
+            }
+
+            if (e.kind === 'video') {
+                var poster = document.createElement('div');
+                poster.className = 'poster';
+                poster.textContent = 'Making a poster image from the video...';
+
+                fields.appendChild(poster);
+
+                e.onPoster = function (ok) {
+                    poster.textContent = '';
+
+                    if (ok) {
+                        var pa = document.createElement('a');
+                        pa.href = e.posterUrl;
+                        pa.download = e.posterName;
+                        pa.textContent = 'Download poster image (' +
+                            e.posterName + ')';
+
+                        poster.appendChild(pa);
+                        poster.appendChild(
+                            document.createTextNode(' or get it in the ZIP.')
+                        );
+                    } else {
+                        poster.textContent = 'Could not make a poster. Create an image named ' +
+                            e.posterName +
+                            ' yourself, with the same shape as the video.';
+                    }
+
+                    updateMeta();
+                    rebuild();
+                };
+            }
+
+            if (e.kind === 'youtube') {
+                var ldur = document.createElement('label');
+                ldur.textContent = 'Length (optional, for example 3:20)';
+
+                var dur = document.createElement('input');
+                dur.type = 'text';
+                dur.value = e.dur || '';
+
+                dur.addEventListener('input', function () {
+                    e.dur = dur.value.trim();
+                    rebuild();
+                });
+
+                ldur.appendChild(dur);
+                fields.appendChild(ldur);
+            }
+
+            var rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'remove';
+            rm.setAttribute('aria-label', 'Remove');
+            rm.textContent = '×';
+
+            rm.addEventListener('click', function () {
+                entries.splice(entries.indexOf(e), 1);
+                el.remove();
+                rebuild();
+            });
+
+            el.appendChild(thumb);
+            el.appendChild(fields);
+            el.appendChild(rm);
+
+            list.appendChild(el);
+            rebuild();
+        }
+
+        /* ---------- photos: HEIC conversion + resizing ---------- */
+
+        function decode(blob) {
+            return new Promise(function (res, rej) {
+                var url = URL.createObjectURL(blob);
+                var im = new Image();
+
+                im.onload = function () {
+                    res({ im: im, url: url });
+                };
+
+                im.onerror = function () {
+                    URL.revokeObjectURL(url);
+                    rej(new Error('decode'));
+                };
+
+                im.src = url;
+            });
+        }
+
+        function toBlob(canvas, type, q) {
+            return new Promise(function (res) {
+                canvas.toBlob(res, type, q);
+            });
+        }
+
+        async function processPhoto(file) {
+            // Read the original date BEFORE conversion or resizing.
+            var originalDate = await getPhotoDate(file);
+
+            var blob = file;
+            var converted = false;
+
+            
+            if (isHeic(file)) {
+                try {
+                    await loadScript(HEIC_LIB);
+                } catch (err) {
+                    throw new Error(
+                        'Could not load the HEIC converter. Check your internet connection and try again (' +
+                        file.name + ').'
+                    );
+                }
+
+                try {
+                    blob = await window.HeicTo({
+                        blob: file,
+                        type: 'image/jpeg',
+                        quality: 0.9
+                    });
+
+                    converted = true;
+
+                } catch (err) {
+                    console.error('HEIC conversion error:', err);
+
+                    throw new Error(
+                        'Could not convert ' + file.name + ': ' +
+                        (err.message || String(err))
+                    );
+                }
+            }
+
+
+            var d;
+
+            try {
+                d = await decode(blob);
+            } catch (err) {
+                throw new Error(
+                    'Could not read ' + file.name +
+                    '. Try saving it as a JPG first.'
+                );
+            }
+
+            var im = d.im;
+            var w = im.naturalWidth;
+            var h = im.naturalHeight;
+
+            var max = parseInt(maxEl.value, 10) || 0;
+            var resize = max > 0 && Math.max(w, h) > max;
+            var name = file.name;
+
+            if (converted || resize) {
+                var s = resize ? max / Math.max(w, h) : 1;
+                var cw = Math.round(w * s);
+                var ch = Math.round(h * s);
+
+                var c = document.createElement('canvas');
+                c.width = cw;
+                c.height = ch;
+
+                c.getContext('2d').drawImage(im, 0, 0, cw, ch);
+                URL.revokeObjectURL(d.url);
+
+                blob = await toBlob(c, 'image/jpeg', 0.85);
+
+                if (!blob) {
+                    throw new Error('Could not process ' + file.name + '.');
+                }
+
+                name = base(file.name) + '.jpg';
+                w = cw;
+                h = ch;
+
+                d = { url: URL.createObjectURL(blob) };
+            }
+
+            addEntry({
+                kind: 'photo',
+                srcName: file.name,
+                name: unique(name),
+                blob: blob,
+                w: w,
+                h: h,
+                preview: d.url,
+                title: nice(file.name),
+                date: originalDate.date,
+                dateSource: originalDate.source,
+                cats: defaultCats(),
+                changed: converted || resize
+            });
+        }
+
+        /* ---------- videos: poster image from a frame ---------- */
+
+        async function readVideo(file) {
+            // Read the original recording date from the video metadata.
+            var originalDate = await getVideoDate(file);
+
+            return new Promise(function (resolve) {
+                var url = URL.createObjectURL(file);
+                var v = document.createElement('video');
+
+                v.muted = true;
+                v.playsInline = true;
+                v.preload = 'metadata';
+
+                var e = {
+                    kind: 'video',
+                    name: file.name,
+                    w: 0,
+                    h: 0,
+                    dur: '',
+                    posterName: '',
+                    title: nice(file.name),
+                    date: originalDate.date,
+                    dateSource: originalDate.source,
+                    cats: defaultCats()
+                };
+
+                var added = false;
+                var finished = false;
+
+                function finish() {
+                    if (!finished) {
+                        finished = true;
+                        resolve();
+                    }
+                }
+
+                setTimeout(finish, 20000);
+
+                v.addEventListener('loadedmetadata', function () {
+                    var vw = v.videoWidth;
+                    var vh = v.videoHeight;
+
+                    if (!vw || !vh) {
+                        addWarn(
+                            'Could not read ' + file.name +
+                            '. Try an MP4 (H.264) file.'
+                        );
+                        finish();
+                        return;
+                    }
+
+                    var s = Math.min(1, 1280 / Math.max(vw, vh));
+
+                    e.w = Math.round(vw * s);
+                    e.h = Math.round(vh * s);
+                    e.dur = isFinite(v.duration) ? fmtDur(v.duration) : '';
+                    e.posterName = unique(base(file.name) + '.jpg');
+
+                    addEntry(e);
+                    added = true;
+
+                    try {
+                        v.currentTime = Math.min(1, (v.duration || 2) / 2);
+                    } catch (err) {
+                        e.onPoster(false);
+                        finish();
+                    }
+                });
+
+                v.addEventListener('seeked', function () {
+                    if (!added) return;
+
+                    var c = document.createElement('canvas');
+                    c.width = e.w;
+                    c.height = e.h;
+
+                    try {
+                        c.getContext('2d').drawImage(v, 0, 0, e.w, e.h);
+                    } catch (err) {
+                        e.onPoster(false);
+                        finish();
+                        return;
+                    }
+
+                    c.toBlob(function (b) {
+                        if (!b) {
+                            e.onPoster(false);
+                            finish();
+                            return;
+                        }
+
+                        e.posterBlob = b;
+                        e.posterUrl = URL.createObjectURL(b);
+
+                        e.setPreview(e.posterUrl);
+                        e.onPoster(true);
+
+                        URL.revokeObjectURL(url);
+                        finish();
+                    }, 'image/jpeg', 0.85);
+                }, { once: true });
+
+                v.addEventListener('error', function () {
+                    if (added && e.onPoster) {
+                        e.onPoster(false);
+                    } else {
+                        addWarn(
+                            'Could not read ' + file.name +
+                            '. Try an MP4 (H.264) file. iPhone .MOV videos may need converting.'
+                        );
+                    }
+
+                    finish();
+                });
+
+                v.src = url;
+            });
+        }
+
+        /* ---------- one file at a time ---------- */
+
+        var total = 0;
+        var doneN = 0;
+        var queue = Promise.resolve();
+
+        function updateProgress() {
+            if (total && doneN < total) {
+                progEl.textContent = 'Working on ' +
+                    (doneN + 1) + ' of ' + total + '...';
+            } else {
+                progEl.textContent = '';
+                total = 0;
+                doneN = 0;
+            }
+        }
+
+        function enqueue(task) {
+            total++;
+            updateProgress();
+
+            queue = queue.then(task)
+                .catch(function (err) {
+                    addWarn(
+                        err && err.message ?
+                        err.message : 'A file could not be read.'
+                    );
+                })
+                .then(function () {
+                    doneN++;
+                    updateProgress();
+                });
+        }
+
+        function handleFiles(files) {
+            clearWarn();
+
+            Array.prototype.forEach.call(files, function (f) {
+                if (isHeic(f) || f.type.indexOf('image/') === 0) {
+                    enqueue(function () {
+                        return processPhoto(f);
+                    });
+                } else if (f.type.indexOf('video/') === 0) {
+                    enqueue(function () {
+                        return readVideo(f);
+                    });
+                } else {
+                    addWarn(
+                        'Skipped ' + f.name +
+                        ' because it is not a photo or a video.'
+                    );
+                }
+            });
+        }
+
+        /* ---------- YouTube ---------- */
+
+        function ytId(s) {
+            s = s.trim();
+
+            var m = s.match(
+                /(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/
+            );
+
+            if (m) return m[1];
+
+            return /^[A-Za-z0-9_-]{11}$/.test(s) ? s : '';
+        }
+
+        document.getElementById('ytAdd').addEventListener('click', function () {
+            var box = document.getElementById('yt');
+            var id = ytId(box.value);
+
+            clearWarn();
+
+            if (!id) {
+                addWarn('That does not look like a YouTube link or video ID.');
+                return;
+            }
+
+            addEntry({
+                kind: 'youtube',
+                id: id,
+                name: '',
+                w: 1280,
+                h: 720,
+                dur: '',
+                preview: 'https://img.youtube.com/vi/' + id + '/mqdefault.jpg',
+                title: 'YouTube video',
+                date: ymd(new Date()),
+                cats: defaultCats()
+            });
+
+            box.value = '';
+        });
+
+        /* ---------- ZIP of everything this page made ---------- */
+
+        zipBtn.addEventListener('click', async function () {
+            var old = zipBtn.textContent;
+
+            zipBtn.disabled = true;
+            zipBtn.textContent = 'Making ZIP...';
+
+            try {
+                await loadScript(ZIP_LIB);
+
+                var zip = new window.JSZip();
+
+                entries.forEach(function (e) {
+                    if (e.kind === 'photo' && e.changed) {
+                        zip.file(e.name, e.blob);
+                    }
+
+                    if (e.kind === 'video' && e.posterBlob) {
+                        zip.file(e.posterName, e.posterBlob);
+                    }
+                });
+
+                var blob = await zip.generateAsync({
+                    type: 'blob',
+                    compression: 'STORE'
+                });
+
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'gallery-files.zip';
+
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+
+                setTimeout(function () {
+                    URL.revokeObjectURL(a.href);
+                }, 5000);
+
+            } catch (err) {
+                addWarn(
+                    'Could not make the ZIP (' + err.message +
+                    '). Use the download link on each item instead.'
+                );
+            }
+
+            zipBtn.disabled = false;
+            zipBtn.textContent = old;
+        });
+
+        /* ---------- drop zone and buttons ---------- */
+
+        drop.addEventListener('click', function () {
+            picker.click();
+        });
+
+        drop.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                picker.click();
+            }
+        });
+
+        picker.addEventListener('change', function () {
+            handleFiles(picker.files);
+            picker.value = '';
+        });
+
+        ['dragenter', 'dragover'].forEach(function (n) {
+            drop.addEventListener(n, function (ev) {
+                ev.preventDefault();
+                drop.classList.add('over');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(function (n) {
+            drop.addEventListener(n, function (ev) {
+                ev.preventDefault();
+                drop.classList.remove('over');
+            });
+        });
+
+        drop.addEventListener('drop', function (ev) {
+            handleFiles(ev.dataTransfer.files);
+        });
+
+        folderEl.addEventListener('input', rebuild);
+
+        document.getElementById('clear').addEventListener('click', function () {
+            entries = [];
+            list.innerHTML = '';
+            clearWarn();
+            rebuild();
+        });
+
+        document.getElementById('copy').addEventListener('click', function () {
+            var b = this;
+
+            function done() {
+                var t = b.textContent;
+                b.textContent = 'Copied!';
+
+                setTimeout(function () {
+                    b.textContent = t;
+                }, 1500);
+            }
+
+            if (!out.value) return;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(out.value).then(done);
+            } else {
+                out.select();
+
+                try {
+                    document.execCommand('copy');
+                    done();
+                } catch (err) {
+                    // Clipboard access unavailable.
+                }
+            }
+        });
+
+        rebuild();
+
+    })();
+    </script>
 </body>
+
 </html>
