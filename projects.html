@@ -147,8 +147,27 @@
             5) NO PUBLIC LINK YET: no buttons, and use the In progress badge (class availability wip)
             -->
 
+                        <!--
+            PROJECT VIEW (opens when a card is clicked)
+            Each card has a hidden project-detail block at the bottom. The title, description, tech tags, badge and buttons come from the card itself.
+            data-field="Desktop game"       the Type row
+            data-year="2026"                the Year row
+            data-platforms="Windows, macOS" optional, adds a Platforms row
+            data-recognition="2nd place, Hackathon 2026"   optional, adds a Recognition pill
+            SCREENSHOTS: one line per screenshot inside pd-slides. The first one is shown first.
+               <li data-src="project/name-1.jpg" data-title="Title" data-caption="One line about this screen."></li>
+            VIDEO SLIDE (MP4 file): put it last
+               <li data-video="project/name.mp4" data-poster="project/name-poster.jpg" data-title="Product video" data-caption="A short walkthrough." data-duration="0:30"></li>
+            VIDEO SLIDE (YouTube): VIDEO_ID is the part after v= in the link
+               <li data-youtube="VIDEO_ID" data-poster="project/name-poster.jpg" data-title="Product video" data-caption="A short walkthrough." data-duration="0:30"></li>
+            A video slide also gives the project a Watch the product video button.
+            No pd-slides at all: the card image is used as the only slide.
+            LINK: each project opens with projects.html#title, for example projects.html#dead-signal. The name comes from the title in lowercase with dashes. To choose your own, add data-slug="my-name" to the article.
+            VIEW PROJECT BUTTON: keep the view-btn button as the first button in project-actions.
+            -->
+
             <article class="project-card featured reveal" data-category="desktop academic">
-                <div class="project-media"><img src="img/project-dead-signal.jpg" alt="Screenshot of the Dead Signal desktop game" width="1280" height="800" loading="lazy"></div>
+                <div class="project-media"><img src="project/project-dead-signal.jpg" alt="Screenshot of the Dead Signal desktop game" width="1280" height="800" loading="lazy"></div>
                 <div class="project-body">
                     <div class="project-meta"><span class="project-type">Desktop game · 2026</span>
                         <span class="availability academic"><span class="dot" aria-hidden="true"></span>Academic</span>
@@ -156,13 +175,25 @@
                     <h3>Dead Signal</h3>
                     <p>A 2D desktop game built with Java Swing and Object-Oriented Programming principles, featuring custom UI rendering, collision detection, and interactive game states.</p>
                     <ul class="tech">
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/java/java-original.svg" alt="" width="18" height="18" loading="lazy">Java</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/java/java-original.svg" alt="" width="18" height="18" loading="lazy">Java</li>
                     </ul>
                     <div class="project-actions">
+                        <button type="button" class="btn btn-ghost view-btn">View project <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                         <a href="https://github.com/calidevx/REPO-NAME" class="btn btn-primary" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Source Code</a>
-                        <a href="DOWNLOAD-URL" class="btn btn-ghost" download>Download <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></a>
-                        <a href="#" class="btn btn-ghost" target="_blank" rel="noopener">Watch Demo <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></a>
                     </div>
+                </div>
+                <div class="project-detail" hidden data-field="Desktop game" data-year="2026">
+                    <ol class="pd-slides">
+                        <li data-src="project/dead-signal-1.jpg" 
+                            data-title="Main Menu & Difficulty Selection" 
+                            data-caption="Custom Java Swing title screen allowing players to configure difficulty settings before launching a session."></li>
+                        <li data-src="project/dead-signal-2.jpg" 
+                            data-title="Weapon & Loadout Customization" 
+                            data-caption="Interactive pre-game loadout screen where players equip and customize firearms to fit their playstyle."></li>
+                        <li data-src="project/dead-signal-3.jpg" 
+                            data-title="Skill Tree & Stat Upgrades" 
+                            data-caption="In-game progression interface for upgrading character abilities, weapon damage, and core combat stats."></li>
+                    </ol>
                 </div>
             </article>
 
@@ -175,14 +206,28 @@
                     <h3>Discover Philippines</h3>
                     <p>Discover Philippines is a multimedia travel showcase built to promote Philippine tourism — introducing local and international visitors to the country’s iconic destinations, regional cuisine, and cultural heritage through curated visuals, video, and audio, while connecting them directly to official Department of Tourism resources.</p>
                     <ul class="tech">
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="" width="18" height="18" loading="lazy">CSS</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="" width="18" height="18" loading="lazy">CSS</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
                     </ul>
                     <div class="project-actions">
+                        <button type="button" class="btn btn-ghost view-btn">View project <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                         <a href="https://discoverphilippines.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">Visit Site <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
                         <a href="https://github.com/calidevx/DiscoverPhilippines" class="btn btn-ghost" target="_blank" rel="noopener">GitHub <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
                     </div>
+                </div>
+                <div class="project-detail" hidden data-field="Web app" data-year="2026">
+                    <ol class="pd-slides">
+                        <li data-src="project/discoverph-2.jpeg" 
+                            data-title="Landing Page & Destination Showcase" 
+                            data-caption="Responsive hero interface highlighting iconic Philippine destinations through curated photography and editorial storytelling."></li>
+                        <li data-src="project/discoverph-3.jpeg" 
+                            data-title="Regional Cuisine & Cultural Heritage" 
+                            data-caption="Interactive visual gallery exploring traditional Filipino dishes, festivals, and local heritage across the archipelago."></li>
+                        <li data-src="project/discoverph-4.jpeg" 
+                            data-title="Multimedia Experience & Tourism Hub" 
+                            data-caption="Embedded video and audio showcases paired with direct links to official Department of Tourism travel resources."></li>
+                    </ol>
                 </div>
             </article>
 
@@ -195,18 +240,31 @@
                     <h3>Freemovia</h3>
                     <p>Freemovia is a full-stack movie browsing and streaming platform built with Next.js App Router, TypeScript, and Tailwind CSS. It integrates real-time catalog data and trailers from the TMDB API with a responsive, mobile-friendly video player deployed on Vercel.</p>
                     <ul class="tech">
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="18" height="18" loading="lazy">Tailwind CSS</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="18" height="18" loading="lazy">Node.js</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/typescript/typescript-original.svg" alt="" width="18" height="18" loading="lazy">TypeScript</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nextjs/nextjs-original.svg" alt="" width="18" height="18" loading="lazy">Next.js</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt="" width="18" height="18" loading="lazy">React</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
-                            
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="18" height="18" loading="lazy">Tailwind CSS</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="18" height="18" loading="lazy">Node.js</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/typescript/typescript-original.svg" alt="" width="18" height="18" loading="lazy">TypeScript</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nextjs/nextjs-original.svg" alt="" width="18" height="18" loading="lazy">Next.js</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt="" width="18" height="18" loading="lazy">React</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
                     </ul>
                     <div class="project-actions">
+                        <button type="button" class="btn btn-ghost view-btn">View project <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                         <a href="https://freemovia.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">Visit Site <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
                     </div>
+                </div>
+                <div class="project-detail" hidden data-field="Web app" data-year="2026">
+                    <ol class="pd-slides">
+                        <li data-src="project/freemovia-1.jpeg" 
+                            data-title="Catalog Discovery & Trending Feed" 
+                            data-caption="Dynamic homepage powered by the TMDB API, showcasing trending releases, genre carousels, and real-time search."></li>
+                        <li data-src="project/freemovia-2.jpeg" 
+                            data-title="Title Overview & Trailer Integration" 
+                            data-caption="Detailed movie view featuring cast information, ratings, synopsis, and embedded trailer previews built with Next.js App Router."></li>
+                        <li data-src="project/freemovia-3.jpeg" 
+                            data-title="Responsive Video Player Interface" 
+                            data-caption="Mobile-friendly streaming player styled with Tailwind CSS for seamless playback across desktop and handheld viewports."></li>
+                    </ol>
                 </div>
             </article>
 
@@ -219,10 +277,20 @@
                     <h3>Portfolio</h3>
                     <p>This is my personal website (that you are on right now).</p>
                     <ul class="tech">
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="" width="18" height="18" loading="lazy">CSS</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="" width="18" height="18" loading="lazy">CSS</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
                     </ul>
+                    <div class="project-actions">
+                        <button type="button" class="btn btn-ghost view-btn">View project <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                    </div>
+                </div>
+                <div class="project-detail" hidden data-field="Web app" data-year="2026">
+                    <ol class="pd-slides">
+                        <li data-src="project/portfolio-1.jpg" data-title="Screenshot 1 title" data-caption="One line about what this screen shows."></li>
+                        <li data-src="project/portfolio-2.jpg" data-title="Screenshot 2 title" data-caption="One line about what this screen shows."></li>
+                        <li data-src="project/portfolio-3.jpg" data-title="Screenshot 3 title" data-caption="One line about what this screen shows."></li>
+                    </ol>
                 </div>
             </article>
 
@@ -309,7 +377,90 @@
 
         </div>
     </footer>
+    
+        <!-- PROJECT VIEW (opens when a project card is clicked): you do not need to edit this -->
+    <div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Project details" hidden>
+        <div class="pv-bar">
+            <span class="pv-crumb">Projects / <b class="pv-crumb-n">01</b> / <span class="pv-crumb-t">05</span></span>
+            <div class="pv-nav">
+                <button type="button" class="pv-btn pv-prev">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                    <span>Previous</span>
+                </button>
+                <button type="button" class="pv-btn pv-next">
+                    <span>Next</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                </button>
+                <button type="button" class="pv-x pv-close" aria-label="Close project">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+            </div>
+        </div>
 
+        <div class="pv-body">
+            <div class="pv-grid">
+                <div class="pv-info">
+                    <div class="pv-head">
+                        <h2 class="pv-title"></h2>
+                        <span class="pv-num"></span>
+                    </div>
+                    <p class="pv-desc"></p>
+                    <div class="pv-table"></div>
+                    <div class="pv-actions"></div>
+                </div>
+
+                <div class="pv-media">
+                    <figure class="pv-frame">
+                        <div class="pv-stage" tabindex="0" role="button" aria-label="View full screen"></div>
+                        <figcaption class="pv-cap">
+                            <span class="pv-fig"></span>
+                            <strong class="pv-ctitle"></strong>
+                            <span class="pv-ccap"></span>
+                        </figcaption>
+                    </figure>
+                    <div class="pv-controls">
+                        <div class="pv-bars"></div>
+                        <span class="pv-count"></span>
+                        <button type="button" class="pv-ico pv-sprev" aria-label="Previous screenshot">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                        </button>
+                        <button type="button" class="pv-ico pv-snext" aria-label="Next screenshot">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                        </button>
+                        <button type="button" class="pv-ico pv-expand" aria-label="Open full screen">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" x2="14" y1="3" y2="10" /><line x1="3" x2="10" y1="21" y2="14" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE VIEWER (opens when you click a screenshot): you do not need to edit this -->
+    <div class="pvv" id="pvv" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+        <div class="pvv-card">
+            <div class="pvv-top">
+                <span class="pvv-count"></span>
+                <span class="pvv-hint">← / → to navigate · Esc to close</span>
+                <button type="button" class="pv-x pvv-close" aria-label="Close viewer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+            </div>
+            <div class="pvv-stage">
+                <button type="button" class="pv-ico pvv-nav pvv-prev" aria-label="Previous">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                </button>
+                <div class="pvv-media"></div>
+                <button type="button" class="pv-ico pvv-nav pvv-next" aria-label="Next">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                </button>
+            </div>
+            <div class="pvv-info">
+                <strong class="pvv-title"></strong>
+                <p class="pvv-cap"></p>
+            </div>
+        </div>
+    </div>
     <canvas id="trail" aria-hidden="true"></canvas>
     <script src="cursor-trail.js"></script>
     <script src="script.js"></script>
