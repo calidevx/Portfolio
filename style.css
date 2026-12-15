@@ -23,9 +23,9 @@
     /* --main: 250, 37, 6;        #FA2506
     --middle: 255, 94, 66;     #FF5E42
     --light: 255, 150, 130;    #FF9682 */
-    --main: 147, 165, 58;      /* #93A53A - Deep Olive / Moss Green (arms & deep shadows) */
-    --middle: 185, 199, 108;   /* #B9C76C - Soft Chartreuse / Sage (hands & midtones) */
-    --light: 201, 211, 128;    /* #C9D380 - Pale Pistachio / Celadon (background wash & highlights) */
+    --main: 101, 102, 32;      /* #656620 */
+    --middle: 117, 119, 37;    /* #757725 */
+    --light: 131, 132, 42;     /* #83842a */
     --page-pad: clamp(1.5rem, 8vw, 10rem);
     --bg: #f3f5f9;
     --bgm: #e3e8f2;
