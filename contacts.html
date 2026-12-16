@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Jhun Carlo Garro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="contacts.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="512x512" href="img/fav.png?v=2">
+    <link rel="apple-touch-icon" href="img/fav.png?v=2">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+    <nav>
+        <div class="main-nav scrolled">
+            <a href="home.html#hero" class="logo">cali<span>.dev</span></a>
+            <ul class="navbar">
+                <li class="menu-item">
+                    <a href="home.html#hero" class="menu-link">Home</a>
+                </li>
+                <li class="menu-item">
+                    <a href="about.html" class="menu-link">About</a>
+                </li>
+                <li class="menu-item">
+                    <a href="projects.html" class="menu-link">Projects</a>
+                </li>
+                <li class="menu-item">
+                    <a href="gallery.html" class="menu-link">Gallery</a>
+                </li>
+                <li class="menu-item">
+                    <a href="contacts.html" class="menu-link" aria-current="page">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme" type="button" aria-label="Toggle theme">
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                        <path d="m6.34 17.66-1.41 1.41" />
+                        <path d="m19.07 4.93-1.41 1.41" />
+                    </svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                </button>
+                <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobile-menu">
+                    <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="4" x2="20" y1="12" y2="12" />
+                        <line x1="4" x2="20" y1="6" y2="6" />
+                        <line x1="4" x2="20" y1="18" y2="18" />
+                    </svg>
+                    <svg class="icon-x" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <ul class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <li><a href="home.html#hero">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contacts.html" aria-current="page">Contact</a></li>
+    </ul>
+
+    <!--put about-section to add gradients-->
+    <div class="contact-page" role="main">
+        <canvas id="bg" aria-hidden="true"></canvas>
+
+        <!-- ============ THE ID + LANYARD (hangs from the top of the page, sits in the middle) ============ -->
+        <div class="id-layer" id="id-layer">
+            <canvas id="lace" aria-hidden="true"></canvas>
+
+            <div class="id-card" id="id-card" tabindex="0" role="button"
+                aria-label="ID card. Drag to swing it, press Enter to flip it over.">
+
+                <!-- metal crimp + ring the lanyard is clipped to -->
+                <div class="id-clip" aria-hidden="true">
+                    <svg viewBox="0 0 48 92" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="metal" x1="0" x2="1">
+                                <stop offset="0" stop-color="#6d7078" />
+                                <stop offset=".35" stop-color="#d9dce2" />
+                                <stop offset=".6" stop-color="#9a9ea8" />
+                                <stop offset="1" stop-color="#5a5d65" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="9" y="0" width="30" height="22" rx="4" fill="url(#metal)" />
+                        <rect x="9" y="17" width="30" height="3" fill="#000" opacity=".28" />
+                        <rect x="19" y="21" width="10" height="10" rx="2" fill="url(#metal)" />
+                        <ellipse cx="24" cy="54" rx="10" ry="22" fill="none" stroke="#2a2c31" stroke-width="5.5"
+                            opacity=".55" />
+                        <ellipse cx="24" cy="53" rx="10" ry="22" fill="none" stroke="url(#metal)" stroke-width="4" />
+                    </svg>
+                </div>
+
+                <div class="id-flip" id="id-flip">
+
+                    <!-- ===== FRONT ===== -->
+                    <!-- Want your own artwork instead? Delete everything inside this div and put
+                         <img src="img/id-front.png" alt="ID front"> here (same for the back below). -->
+
+                    <!-- <div class="id-face front">
+                        <span class="id-slot" aria-hidden="true"></span>
+
+                        <header class="f-top">
+                            <span class="f-logo">cali<b>.dev</b></span>
+                            <span class="f-tag">Dev Pass</span>
+                        </header>
+
+                        <div class="f-photo">
+                            <img src="img/ID.jpeg" alt="Jhun Carlo Garro" width="600" height="600" draggable="false">
+                            <span class="f-ribbon">Full&nbsp;Stack</span>
+                        </div>
+
+                        <span class="f-side" aria-hidden="true">Freelance Developer</span>
+
+                        <div class="f-name">
+                            <span>Jhun Carlo</span>
+                            <span>Garro</span>
+                        </div>
+                        <p class="f-role"><span>Software Engineer</span><span>Web Developer</span></p>
+
+                        <footer class="f-bar">
+                            <span class="f-code" aria-hidden="true"></span>
+                            <span class="f-meta">Coding since 2023<br>Tuguegarao, PH</span>
+                        </footer>
+                    </div> -->
+
+                    <!-- ===== BACK ===== -->
+                    <!-- <div class="id-face back">
+                        <span class="id-slot" aria-hidden="true"></span>
+
+                        <p class="b-scan">Scan here</p>
+
+                        <div class="b-qr">
+                            <p class="b-title">Connect<br><span>with me</span></p>
+                            <div class="b-code">
+                                <svg viewBox="-2 -2 37 37" xmlns="http://www.w3.org/2000/svg"
+                                    shape-rendering="crispEdges" role="img" aria-label="QR code to my LinkedIn profile">
+                                    <rect x="-2" y="-2" width="37" height="37" fill="#fff" />
+                                    <path fill="#1c1d10" d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h4v1h-4zM17 0h4v1h-4zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h2v1h-2zM15 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h2v1h-2zM12 2h3v1h-3zM16 2h7v1h-7zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM11 3h1v1h-1zM19 3h1v1h-1zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h4v1h-4zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM9 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM21 7h2v1h-2zM1 8h7v1h-7zM9 8h3v1h-3zM14 8h1v1h-1zM16 8h2v1h-2zM22 8h3v1h-3zM27 8h2v1h-2zM32 8h1v1h-1zM0 9h1v1h-1zM2 9h2v1h-2zM7 9h2v1h-2zM10 9h2v1h-2zM13 9h1v1h-1zM15 9h1v1h-1zM18 9h2v1h-2zM21 9h1v1h-1zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM1 10h4v1h-4zM6 10h1v1h-1zM9 10h2v1h-2zM12 10h1v1h-1zM15 10h2v1h-2zM18 10h1v1h-1zM22 10h1v1h-1zM24 10h2v1h-2zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h1v1h-1zM4 11h2v1h-2zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM15 11h2v1h-2zM19 11h5v1h-5zM25 11h1v1h-1zM28 11h5v1h-5zM3 12h4v1h-4zM9 12h3v1h-3zM14 12h2v1h-2zM18 12h2v1h-2zM22 12h4v1h-4zM28 12h2v1h-2zM31 12h2v1h-2zM0 13h2v1h-2zM7 13h2v1h-2zM10 13h1v1h-1zM14 13h4v1h-4zM23 13h1v1h-1zM26 13h1v1h-1zM31 13h2v1h-2zM1 14h1v1h-1zM4 14h5v1h-5zM12 14h3v1h-3zM17 14h2v1h-2zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h4v1h-4zM29 14h3v1h-3zM2 15h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM10 15h2v1h-2zM13 15h1v1h-1zM16 15h6v1h-6zM23 15h8v1h-8zM0 16h3v1h-3zM4 16h3v1h-3zM9 16h1v1h-1zM12 16h1v1h-1zM15 16h2v1h-2zM19 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM27 16h2v1h-2zM32 16h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM10 17h2v1h-2zM17 17h1v1h-1zM19 17h3v1h-3zM23 17h5v1h-5zM29 17h2v1h-2zM32 17h1v1h-1zM5 18h3v1h-3zM9 18h1v1h-1zM11 18h3v1h-3zM16 18h3v1h-3zM20 18h2v1h-2zM25 18h4v1h-4zM30 18h1v1h-1zM0 19h4v1h-4zM7 19h2v1h-2zM11 19h2v1h-2zM17 19h1v1h-1zM21 19h3v1h-3zM26 19h6v1h-6zM0 20h1v1h-1zM5 20h2v1h-2zM8 20h4v1h-4zM13 20h1v1h-1zM16 20h1v1h-1zM18 20h2v1h-2zM22 20h1v1h-1zM25 20h1v1h-1zM27 20h3v1h-3zM31 20h2v1h-2zM0 21h3v1h-3zM4 21h2v1h-2zM10 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h2v1h-2zM22 21h2v1h-2zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM5 22h7v1h-7zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM25 22h1v1h-1zM27 22h2v1h-2zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM7 23h2v1h-2zM10 23h3v1h-3zM15 23h2v1h-2zM18 23h5v1h-5zM24 23h5v1h-5zM30 23h3v1h-3zM0 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h2v1h-2zM14 24h2v1h-2zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM32 24h1v1h-1zM8 25h3v1h-3zM15 25h3v1h-3zM19 25h3v1h-3zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM8 26h1v1h-1zM10 26h5v1h-5zM16 26h1v1h-1zM18 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM14 27h2v1h-2zM17 27h2v1h-2zM20 27h2v1h-2zM23 27h2v1h-2zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h3v1h-3zM12 28h2v1h-2zM15 28h2v1h-2zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM15 29h1v1h-1zM17 29h7v1h-7zM25 29h1v1h-1zM28 29h2v1h-2zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h2v1h-2zM21 30h7v1h-7zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h2v1h-2zM11 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM18 31h2v1h-2zM21 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM10 32h2v1h-2zM16 32h2v1h-2zM22 32h6v1h-6zM31 32h1v1h-1z" />
+                                </svg>
+                            </div>
+                            <p class="b-hint">LinkedIn · jhuncarlogarro</p>
+                        </div>
+
+                        <span class="b-side" aria-hidden="true">Web Development</span>
+
+                        <div class="b-name">
+                            <strong>Jhun Carlo Garro</strong>
+                            <span>Freelance Web Developer</span>
+                        </div>
+                    </div> -->
+
+                    <!-- NEW: full-image ID -->
+                    <div class="id-face front">
+                        <img class="id-art" src="img/id-front.jpeg" alt="ID front" draggable="false">
+                        <span class="id-slot" aria-hidden="true"></span> <!-- delete this line if your image already has the hole drawn -->
+                    </div>
+
+                    <div class="id-face back">
+                        <img class="id-art" src="img/id-back.jpeg" alt="ID back" draggable="false">
+                        <span class="id-slot" aria-hidden="true"></span> <!-- delete this line if your image already has the hole drawn -->
+                    </div>
+
+                    <!-- OLD: comment out or delete the previous <div class="id-face front"> ... </div>
+                        and <div class="id-face back"> ... </div> blocks -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ PAGE CONTENT ============ -->
+        <div class="section-inner">
+            <h1 class="sr-only">Contact Jhun Carlo Garro</h1>
+
+            <div class="contact-grid">
+
+                <!-- LEFT: details -->
+                <section class="contact-info" aria-labelledby="contact-title">
+                    <header class="section-head reveal">
+                        <span class="eyebrow">Contact</span>
+                        <h2 id="contact-title">GET IN <span class="grad">TOUCH</span></h2>
+                        <p>Have a project in mind, or just want to say hi? Reach me directly, or send a message.</p>
+                    </header>
+
+                    <div class="glass details-card reveal">
+                        <ul class="details">
+                            <li>
+                                <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+                                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                    </svg></span>
+                                <div><span class="lbl">Email</span><span class="val"><a
+                                            href="mailto:garrojhuncarlo@gmail.com">garrojhuncarlo@gmail.com</a></span>
+                                </div>
+                                <button type="button" class="copy-btn" data-copy="garrojhuncarlo@gmail.com"
+                                    aria-label="Copy email"><svg class="i-copy" xmlns="http://www.w3.org/2000/svg"
+                                        width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                                    </svg><svg class="i-check" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg></button>
+                            </li>
+                            <li>
+                                <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+                                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    </svg></span>
+                                <div><span class="lbl">Phone</span><span class="val"><a href="tel:+639685194613">+63 968
+                                            519 4613</a></span></div>
+                                <button type="button" class="copy-btn" data-copy="+63 968 519 4613"
+                                    aria-label="Copy phone number"><svg class="i-copy"
+                                        xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                                    </svg><svg class="i-check" xmlns="http://www.w3.org/2000/svg" width="18"
+                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg></button>
+                            </li>
+                            <li>
+                                <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+                                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg></span>
+                                <div><span class="lbl">Location</span><span class="val">Tuguegarao City,
+                                        Philippines</span></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="find-me reveal">
+                        <span class="find-label">Find me</span>
+                        <div class="find-icons">
+                            <a class="icon-btn" href="https://github.com/calidevx" target="_blank" rel="noopener"
+                                aria-label="GitHub" title="GitHub">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                                    <path d="M9 18c-4.51 2-5-2-7-2" />
+                                </svg>
+                            </a>
+                            <a class="icon-btn" href="https://www.linkedin.com/in/jhuncarlogarro/" target="_blank"
+                                rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect width="4" height="12" x="2" y="9" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
+                            </a>
+                            <a class="icon-btn" href="mailto:garrojhuncarlo@gmail.com" aria-label="Email" title="Email">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                </svg>
+                            </a>
+                            <!-- MORE SOCIALS: copy one <a class="icon-btn"> block above, change the href, aria-label,
+                                 title and the <svg> icon (lucide.dev has Instagram, Facebook, Twitter, YouTube...) -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CENTER: empty on desktop, the ID hangs here (it is drawn by the .id-layer above) -->
+                <div class="id-spacer" aria-hidden="false">
+                    <div class="id-controls">
+                        <!-- <span class="id-hint">Drag to swing &middot; Click to flip</span> -->
+                        <!-- <button type="button" class="icon-btn id-flip-btn" id="id-flip-btn" aria-label="Flip the ID card"
+                            title="Flip the ID card" aria-pressed="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+                                <path d="M21 3v5h-5" />
+                                <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+                                <path d="M8 16H3v5" />
+                            </svg>
+                        </button> -->
+                    </div>
+                </div>
+
+                <!-- RIGHT: form -->
+                <section class="contact-form-wrap reveal" aria-labelledby="form-title">
+                    <form class="glass contact-form" id="contact-form" novalidate>
+                        <div class="form-head">
+                            <h3 id="form-title">Send a message</h3>
+                            <p>I'll get back to you as soon as I can.</p>
+                        </div>
+
+                        <div class="field">
+                            <label for="cf-name">Name</label>
+                            <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name"
+                                required maxlength="80">
+                            <span class="field-error" id="cf-name-err" role="alert"></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="cf-email">Email</label>
+                            <input type="email" id="cf-email" name="email" placeholder="you@example.com"
+                                autocomplete="email" required maxlength="120" inputmode="email">
+                            <span class="field-error" id="cf-email-err" role="alert"></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="cf-message">Message</label>
+                            <textarea id="cf-message" name="message" rows="6" placeholder="Tell me about your project..."
+                                required maxlength="2000"></textarea>
+                            <span class="field-error" id="cf-message-err" role="alert"></span>
+                        </div>
+
+                        <!-- spam trap: real people never see or fill this -->
+                        <div class="hp" aria-hidden="true">
+                            <label for="cf-company">Company</label>
+                            <input type="text" id="cf-company" name="company" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-submit" id="cf-submit">
+                            <span class="btn-label">Send message</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <path d="m22 2-7 20-4-9-9-4Z" />
+                                <path d="M22 2 11 13" />
+                            </svg>
+                        </button>
+
+                        <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="section-inner">
+
+            <div class="footer-main reveal">
+                <div class="footer-brand">
+                    <a href="home.html#hero" class="logo">cali<span>.dev</span></a>
+                    <p>Freelance web developer building modern websites.</p>
+                </div>
+
+                <!-- <div class="footer-links">
+                    <ul>
+                        <li><a href="home.html#hero">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="home.html#achievements">Achievements</a></li>
+                        <li><a href="testimony.html">Testimony</a></li>
+                        <li><a href="contacts.html">Contact</a></li>
+                    </ul>
+                </div> -->
+
+                <div class="footer-social">
+                    <a class="icon-btn" href="https://github.com/calidevx" target="_blank" rel="noopener"
+                        aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                            <path d="M9 18c-4.51 2-5-2-7-2" />
+                        </svg>
+                    </a>
+                    <a class="icon-btn" href="https://www.linkedin.com/in/jhuncarlogarro/" target="_blank"
+                        rel="noopener" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect width="4" height="12" x="2" y="9" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                    <a class="icon-btn" href="mailto:garrojhuncarlo@gmail.com" aria-label="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="16" x="2" y="4" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="year">2026</span> Jhun Carlo Garro. All rights reserved.</p>
+                <button type="button" id="to-top" class="icon-btn" aria-label="Back to top">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m5 12 7-7 7 7" />
+                        <path d="M12 19V5" />
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </footer>
+
+    <canvas id="trail" aria-hidden="true"></canvas>
+    <script src="cursor-trail.js"></script>
+    <script src="script.js"></script>
+    <script src="contacts.js"></script>
+</body>
+
+</html>
