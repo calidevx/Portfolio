@@ -996,7 +996,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }   /* so the fixed na
 
 /* Default bold text */
 :root {
-    --body-weight: 600;   /* 500 = medium, 600 = semi-bold, 700 = bold */
+    --body-weight: 700;   /* 500 = medium, 600 = semi-bold, 700 = bold */
 }
 
 body {
