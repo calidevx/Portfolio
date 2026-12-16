@@ -69,7 +69,7 @@ body {
 body {
     background: var(--bg);
     color: var(--ink);
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
 }
 
@@ -992,20 +992,4 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }   /* so the fixed na
     .footer-links ul { justify-content: center; }
     .footer-social { justify-content: center; }
     .footer-bottom { flex-direction: column-reverse; text-align: center; }
-}
-
-/* Default bold text */
-:root {
-    --body-weight: 700;   /* 500 = medium, 600 = semi-bold, 700 = bold */
-}
-
-body {
-    font-weight: var(--body-weight);
-}
-
-/* a few elements had their own lighter weight, so they match the rest */
-.menu-link,
-.about-bio,
-.footer-links a {
-    font-weight: var(--body-weight);
 }
